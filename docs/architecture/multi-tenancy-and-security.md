@@ -26,7 +26,7 @@ and how secrets and outbound calls are protected. Applies to every layer.
 | Host app backend | API key (`X-Api-Key`) | ApiClient record |
 | Host app on behalf of a user | API key + `X-Wfe-User` header or user JWT | ApiClient + user mirror |
 | Embedded page | Embed token (JWT, 5-15 min) | `tenant_id` claim |
-| Portal user | Wfe access token (ASP.NET Core Identity, ADR-014) | `tenant_id` claim |
+| Portal user | Wfe access token (ASP.NET Core Identity, ADR-014), valid only while its `sid` session is active (ADR-018) | `tenant_id` claim |
 | Platform admin | Wfe access token with `platform-admin` role | none (cross-tenant) |
 | Worker job | Job arguments | `TenantId` argument |
 
@@ -37,6 +37,12 @@ and how secrets and outbound calls are protected. Applies to every layer.
 - Keys have scopes (`runtime:read`, `runtime:write`, `manage:*`), optional IP
   allow-list, expiry and last-used timestamp.
 - Rotation: two active keys per client allowed during rotation.
+
+## Portal sessions (ADR-018)
+
+- Refresh tokens rotate on every use and are stored only as hashes; a replayed old token ends the session.
+- Five wrong passwords lock an account for 15 minutes, with the same error as a wrong password.
+- Signing out, ending a session or resetting the password stops the session's access token at once.
 
 ## Authorization
 

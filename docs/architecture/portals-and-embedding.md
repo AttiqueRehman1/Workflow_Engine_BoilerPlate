@@ -35,8 +35,11 @@ They contain UI only. All data and actions go through `Wfe.Api`.
 - Designer canvas: Blazor.Diagrams (final choice at feature 10, ADR-013) wrapped in a `WorkflowDesigner` component in
   `Wfe.UI.Components`. Keep it behind a component interface so it can be swapped
   for React Flow later without touching screens.
-- Auth: ASP.NET Core Identity tokens in headers (ADR-014). The portal forwards the user's access
-  token to `Wfe.Client` through a `DelegatingHandler`.
+- Auth: ASP.NET Core Identity tokens in headers (ADR-014, ADR-018). `UserSession` (per circuit)
+  keeps the access token in memory and the refresh token in encrypted browser storage, never in
+  cookies. `AddWfeManageClientsForCircuits` builds the clients per circuit with `PortalApiHandler`,
+  which adds the bearer token and refreshes it shortly before it expires. `MainLayout` shows
+  signed-in pages only after the session is restored; pages marked `[AllowAnonymous]` render at once.
 
 ## Visual design
 

@@ -21,12 +21,14 @@
     origin to Embedding:AllowedFrameAncestors, and point the iframes at the portal's URL.
   -->
   <h1>Iframe test page</h1>
-  <p>Each frame loads the portal inside an iframe. All four must render.</p>
+  <p>Each frame loads the portal inside an iframe. All six must render; signed-out frames show sign-in.</p>
   <div class="grid">
     <figure><figcaption>English, full shell</figcaption><iframe src="/?culture=en" title="Portal in English"></iframe></figure>
     <figure><figcaption>Arabic (RTL), full shell</figcaption><iframe src="/?culture=ar" title="Portal in Arabic"></iframe></figure>
     <figure><figcaption>English, embed mode</figcaption><iframe src="/?culture=en&amp;embed=true" title="Portal embed mode in English"></iframe></figure>
     <figure><figcaption>Arabic, embed mode</figcaption><iframe src="/?culture=ar&amp;embed=true" title="Portal embed mode in Arabic"></iframe></figure>
+    <figure><figcaption>Sign in, English, embed mode (feature 3)</figcaption><iframe src="/signin?culture=en&amp;embed=true" title="Sign in in English"></iframe></figure>
+    <figure><figcaption>Sign in, Arabic, embed mode (feature 3)</figcaption><iframe src="/signin?culture=ar&amp;embed=true" title="Sign in in Arabic"></iframe></figure>
   </div>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Headless Workflow Engine — Agentic Boilerplate
 
-A starting point for building the Headless Workflow Engine with Claude Code on .NET 10, C# 14 and Blazor Server. The repository holds no application code yet. It holds the instructions, rules, skills, architecture and requirements the agent needs to build the engine feature by feature.
+The Headless Workflow Engine on .NET 10, C# 14 and Blazor Server, built feature by feature with Claude Code. Done so far (Phase 1): project foundation, company registration, and login and sessions (features 1–3). The repository also holds the instructions, rules, skills, architecture and requirements the agent uses to build the remaining features; `docs/build-plan.md` shows the status of each.
 
 ## Layout
 
@@ -17,7 +17,8 @@ A starting point for building the Headless Workflow Engine with Claude Code on .
 ## Set Up the Machine
 
 1. Install the .NET 10 SDK and check that `dotnet --list-sdks` shows a `10.0.x` entry.
-2. Update the EF Core tool to version 10: `dotnet tool update --global dotnet-ef`.
+2. Install or update the EF Core tool to version 10: `dotnet tool update --global dotnet-ef --version 10.0.15`.
+   If `dotnet ef` is then not found, add `%USERPROFILE%\.dotnet\tools` to your user PATH and open a new terminal.
 3. Install Docker Desktop and keep it running. Testcontainers and local PostgreSQL need it.
 4. Install an IDE with .NET 10 support: Visual Studio 2026, Rider, or VS Code with C# Dev Kit.
 5. Run `git init` in this folder so every agent change can be reviewed and reverted.
@@ -32,11 +33,15 @@ A starting point for building the Headless Workflow Engine with Claude Code on .
 2. Create or upgrade the database from the code-first migrations:
    `dotnet ef database update --project src/Infrastructure/Wfe.Infrastructure --startup-project src/Hosts/Wfe.Api`.
 3. Run `src/Hosts/Wfe.Api` (https://localhost:7100) and `src/Hosts/Wfe.Portal` (https://localhost:7200).
-   The iframe test page is at https://localhost:7200/iframe-test.html; registration is at https://localhost:7200/register.
+   Registration is at https://localhost:7200/register and sign-in at https://localhost:7200/signin (sessions: /account/sessions).
+   The iframe test page is at https://localhost:7200/iframe-test.html.
 4. To deliver emails, also run `src/Hosts/Wfe.Worker` after giving it the same connection string
    (`dotnet user-secrets set "Database:ConnectionString" "..." --project src/Hosts/Wfe.Worker`).
-   In Development, emails are written as .eml files to `%TEMP%\wfe-mail`.
-5. Tests: `dotnet test --solution Wfe.sln` (Docker running for the integration tests).
+   In Development, emails (verification code, password-reset link) are written as .eml files to `%TEMP%\wfe-mail`;
+   nothing is sent to a real inbox until an SMTP adapter is added.
+5. Tests: `dotnet test --solution Wfe.sln`. The integration tests need Docker running, or `WFE_TEST_DATABASE` set to a
+   PostgreSQL database whose name ends in `_test` (its data is deleted on every run), for example
+   `$env:WFE_TEST_DATABASE = "Host=localhost;Port=5432;Database=wfe_test;Username=postgres;Password=<password>"`.
 
 ## Start Building
 

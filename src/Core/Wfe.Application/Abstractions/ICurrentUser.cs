@@ -7,4 +7,7 @@ public interface ICurrentUser
     string? UserId { get; }
 
     string? DisplayName { get; }
+
+    /// <summary>The portal session of the access token (<c>sid</c>), or null for other callers.</summary>
+    Guid? SessionId { get; }
 }

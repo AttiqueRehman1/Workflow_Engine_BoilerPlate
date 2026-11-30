@@ -93,4 +93,49 @@
   <data name="Password_Hint" xml:space="preserve">
     <value>استخدم 8 أحرف أو أكثر مع حرف كبير ورقم ورمز.</value>
   </data>
+  <data name="Problem_general.conflict" xml:space="preserve">
+    <value>قام شخص آخر بتغيير هذا في الوقت نفسه. حاول مرة أخرى.</value>
+  </data>
+  <data name="Problem_auth.unauthenticated" xml:space="preserve">
+    <value>سجّل الدخول للمتابعة.</value>
+  </data>
+  <data name="Problem_auth.invalid-refresh-token" xml:space="preserve">
+    <value>انتهت جلستك. سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Problem_auth.session-ended" xml:space="preserve">
+    <value>انتهت جلستك. سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Problem_auth.session-not-found" xml:space="preserve">
+    <value>انتهت هذه الجلسة بالفعل.</value>
+  </data>
+  <data name="Problem_auth.reset-link-invalid" xml:space="preserve">
+    <value>رابط إعادة التعيين هذا غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.</value>
+  </data>
+  <data name="SignIn_Headline" xml:space="preserve">
+    <value>صمّم وشغّل أي سير عمل لأعمالك، دون كتابة أي كود</value>
+  </data>
+  <data name="SignIn_Pitch" xml:space="preserve">
+    <value>ارسم الموافقات والتوجيه والمواعيد النهائية مرة واحدة. تبدأ تطبيقاتك سير العمل وتُنجز المهام عبر واجهة البرمجة.</value>
+  </data>
+  <data name="SignIn_SampleFlow" xml:space="preserve">
+    <value>مثال على سير عمل</value>
+  </data>
+  <data name="SignIn_FlowSubmit" xml:space="preserve">
+    <value>تقديم</value>
+  </data>
+  <data name="SignIn_FlowReview" xml:space="preserve">
+    <value>مراجعة</value>
+  </data>
+  <data name="SignIn_FlowApprove" xml:space="preserve">
+    <value>موافقة</value>
+  </data>
+  <data name="SignIn_Footer" xml:space="preserve">
+    <value>FlowEngine · محرك سير عمل مستقل</value>
+  </data>
+  <data name="Confirm_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Confirm_CannotUndo" xml:space="preserve">
+    <value>لا يمكنك التراجع عن هذا.</value>
+  </data>
 </root>

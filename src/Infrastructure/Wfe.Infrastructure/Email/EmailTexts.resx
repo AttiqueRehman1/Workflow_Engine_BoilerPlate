@@ -33,4 +33,22 @@
   <data name="Verification_Ignore" xml:space="preserve">
     <value>If you didn't register this company, ignore this email.</value>
   </data>
+  <data name="PasswordReset_Subject" xml:space="preserve">
+    <value>Reset your password for {0}</value>
+  </data>
+  <data name="PasswordReset_Greeting" xml:space="preserve">
+    <value>Hello {0},</value>
+  </data>
+  <data name="PasswordReset_Intro" xml:space="preserve">
+    <value>We received a request to reset your password at {0}. Choose a new one with the button below.</value>
+  </data>
+  <data name="PasswordReset_Button" xml:space="preserve">
+    <value>Choose a new password</value>
+  </data>
+  <data name="PasswordReset_Expiry" xml:space="preserve">
+    <value>The link works once and expires on {0:f} UTC.</value>
+  </data>
+  <data name="PasswordReset_Ignore" xml:space="preserve">
+    <value>If you didn't ask for this, ignore this email. Your password stays the same.</value>
+  </data>
 </root>

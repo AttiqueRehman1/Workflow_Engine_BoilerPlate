@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Wfe.Application.Abstractions;
+using Wfe.Application.Auth;
 using Wfe.Application.Registration;
 using Wfe.Infrastructure.Auditing;
 using Wfe.Infrastructure.BotCheck;
@@ -49,9 +50,13 @@ public static class DependencyInjection
         services.AddScoped<IAuditLogQueries, AuditLogQueries>();
         services.AddScoped<ITenantRepository, TenantRepository>();
         services.AddScoped<IEmailVerificationRepository, EmailVerificationRepository>();
+        services.AddScoped<IPortalSessionRepository, PortalSessionRepository>();
+        services.AddScoped<IPortalSessionQueries, PortalSessionQueries>();
+        services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 
         services.AddScoped<IOutbox, OutboxWriter>();
         services.AddScoped<IOutboxMessageHandler, VerificationEmailOutboxHandler>();
+        services.AddScoped<IOutboxMessageHandler, PasswordResetEmailOutboxHandler>();
         services.AddSingleton<IEmailSender, PickupDirectoryEmailSender>();
         services.AddSingleton<OutboxDispatcher>();
 
@@ -117,6 +122,9 @@ public static class DependencyInjection
                 o.Password.RequireNonAlphanumeric = true;
                 o.Password.RequireLowercase = false;
                 o.Password.RequiredUniqueChars = 1;
+                o.Lockout.AllowedForNewUsers = true;
+                o.Lockout.MaxFailedAccessAttempts = AuthRules.MaxFailedSignInAttempts;
+                o.Lockout.DefaultLockoutTimeSpan = AuthRules.LockoutDuration;
             })
             .AddUserStore<PortalUserStore>();
 

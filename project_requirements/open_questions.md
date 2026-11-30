@@ -62,6 +62,6 @@ The architecture entity list does not include Modules, SubModules, Triggers, Wor
 
 ADR-010 allows moving `/embed/*` to Blazor WASM if circuits are too heavy. Measure this early (feature 1 iframe test page, feature 25 widgets) instead of finding out late. **Decide** the measurement threshold.
 
-## Q11. Environment — **Resolved** (2026-11-29: .NET SDK 10.0.404 and dotnet-ef 10.0.15 installed)
+## Q11. Environment — **Resolved** (2026-11-29: .NET SDK 10.0.404 and dotnet-ef 10.0.15 installed; 2026-11-30: global.json pinned to 10.0.400, the SDK on the build machine)
 
 The .NET 10 SDK is not yet installed on the development machine (only 7.0 and 9.0 are present), and `dotnet-ef` is at 8.0.8. Install the SDK and update the tool before feature 1.

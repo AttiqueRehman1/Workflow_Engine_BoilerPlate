@@ -7,10 +7,13 @@ using Wfe.Application.Abstractions;
 
 namespace Wfe.Infrastructure.Identity;
 
-/// <summary>Signs short-lived HMAC-SHA256 access tokens with <c>sub</c>, <c>name</c>, <c>email</c>, <c>tenant_id</c> and <c>role</c>.</summary>
+/// <summary>
+/// Signs short-lived HMAC-SHA256 access tokens with <c>sub</c>, <c>name</c>, <c>email</c>,
+/// <c>tenant_id</c>, <c>role</c> and <c>sid</c> (the portal session, checked on every request).
+/// </summary>
 internal sealed class JwtAccessTokenIssuer(IOptions<AuthOptions> options, IClock clock) : IAccessTokenIssuer
 {
-    public IssuedAccessToken Issue(PortalUserSummary user, Guid tenantId)
+    public IssuedAccessToken Issue(PortalUserSummary user, Guid tenantId, Guid sessionId)
     {
         ArgumentNullException.ThrowIfNull(user);
 
@@ -32,6 +35,7 @@ internal sealed class JwtAccessTokenIssuer(IOptions<AuthOptions> options, IClock
                 new Claim(WfeClaimTypes.Email, user.Email),
                 new Claim(WfeClaimTypes.TenantId, tenantId.ToString()),
                 new Claim(WfeClaimTypes.Role, user.Role.ToString()),
+                new Claim(WfeClaimTypes.SessionId, sessionId.ToString()),
             ]),
             SigningCredentials = new SigningCredentials(
                 new SymmetricSecurityKey(Encoding.UTF8.GetBytes(auth.SigningKey)),

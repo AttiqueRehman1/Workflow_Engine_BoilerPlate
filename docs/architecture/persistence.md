@@ -26,7 +26,9 @@ Code lives in `Wfe.Infrastructure/Persistence`.
   allowed in anonymous sign-up and sign-in handlers, which then set the tenant context.
 - The ASP.NET Core Identity user tables (`PortalUsers`, `PortalUserClaims`, `PortalUserLogins`,
   `PortalUserTokens`) live in `WfeDbContext`, are tenant-owned, and save only through the unit
-  of work. Emails are unique across all companies (unique index).
+  of work. Emails are unique across all companies (unique index). `PortalSessions` and
+  `PasswordResets` (feature 3) are tenant-owned too and use `xmin` so concurrent refreshes or
+  resets of one token cannot both succeed.
 - `IgnoreQueryFilters()` is allowed only in Platform (super-admin) handlers and
   Worker dispatchers, and every use needs a code comment saying why.
 - `SaveChanges` interceptor sets `TenantId`, `CreatedAt/By`, `UpdatedAt/By` and

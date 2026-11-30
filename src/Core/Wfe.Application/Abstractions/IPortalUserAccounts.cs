@@ -13,8 +13,20 @@ public interface IPortalUserAccounts
 
     Task<PortalUserSummary?> FindByEmailAsync(string email, CancellationToken cancellationToken);
 
+    Task<PortalUserSummary?> FindByIdAsync(Guid userId, CancellationToken cancellationToken);
+
     Task ConfirmEmailAsync(Guid userId, CancellationToken cancellationToken);
 
-    /// <summary>The user when the password is right; otherwise null. Takes similar time either way.</summary>
-    Task<PortalUserSummary?> CheckPasswordAsync(string email, string password, CancellationToken cancellationToken);
+    /// <summary>
+    /// Checks the password and applies lockout: a wrong password counts a failed attempt, the
+    /// right one clears the count, and a locked-out account fails even with the right password.
+    /// Takes similar time whether or not the email exists. The caller commits the attempt count.
+    /// </summary>
+    Task<PasswordCheck> CheckPasswordAsync(string email, string password, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Sets a new password, clears the lockout and changes the security stamp. Fails with a
+    /// validation error on <c>newPassword</c> when the password breaks the policy.
+    /// </summary>
+    Task<Result<bool>> SetPasswordAsync(Guid userId, string newPassword, CancellationToken cancellationToken);
 }

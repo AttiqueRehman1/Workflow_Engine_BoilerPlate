@@ -24,4 +24,8 @@ public static class ProblemCodes
     public const string InvalidCredentials = "auth.invalid-credentials";
     public const string CompanyNotVerified = "auth.company-not-verified";
     public const string CompanyNotFound = "auth.company-not-found";
+    public const string InvalidRefreshToken = "auth.invalid-refresh-token";
+    public const string SessionEnded = "auth.session-ended";
+    public const string SessionNotFound = "auth.session-not-found";
+    public const string ResetLinkInvalid = "auth.reset-link-invalid";
 }

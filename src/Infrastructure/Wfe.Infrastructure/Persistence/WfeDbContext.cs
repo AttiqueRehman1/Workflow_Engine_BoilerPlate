@@ -45,6 +45,20 @@ public sealed class WfeDbContext(DbContextOptions<WfeDbContext> options, ITenant
         }
     }
 
+    public async Task<bool> CommitIfUnchangedAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // SaveChanges runs in one transaction, so nothing was saved.
+            return false;
+        }
+    }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         builder.HasDefaultSchema(Schema);

@@ -17,7 +17,7 @@ Goal: a company can register, sign in and describe its product.
 |---|---|---|---|---|---|---|
 | 1 | Project foundation | — | F18, F20, F22 | M | The empty portal runs in English, Arabic and an iframe. A test proves one company cannot read another's data. | Done |
 | 2 | Company registration | 1 | F23 | M | A new company becomes Active through the email link. A duplicate email is rejected. An unverified company cannot sign in. | Done |
-| 3 | Login and sessions | 2 | F24 | M | The admin signs in inside the iframe. Lockout and reset work. | Not started |
+| 3 | Login and sessions | 2 | F24 | M | The admin signs in inside the iframe. Lockout and reset work. | Done |
 | 4 | Portal users, roles and invitations | 3 | F21 | M | A Viewer cannot edit. A disabled user cannot sign in. | Not started |
 | 5 | API clients | 4 | F21 | S | A call with a valid key works. A wrong scope returns 403. | Not started |
 | 6 | Entity types | 4 | F2 | M | The Endorsement entity is saved. A change creates version 2. | Not started |

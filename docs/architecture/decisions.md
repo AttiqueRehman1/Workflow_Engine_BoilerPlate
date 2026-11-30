@@ -170,3 +170,27 @@ supersede it with a new one and mark the old one "Superseded by ADR-xxx".
   email exists; registration rejects a duplicate email (build plan). Every link
   or code is single-use, short-lived and stored only as a hash.
 - Consequences: `api-host.md` rule 3 gains these named exceptions. Adding one needs a new ADR.
+
+## ADR-018 Sessions, refresh-token rotation and cookie-free portal sign-in (feature 3)
+
+- Context: Feature 3 needs refresh tokens, lockout, password reset and a sessions list that
+  users can end. The admin must sign in inside a cross-site iframe, where cookies are blocked.
+- Decision: Each sign-in starts a tenant-owned `PortalSession` holding the hashes of its
+  single-use refresh token and of the previous one. `POST /manage/auth/refresh` is anonymous
+  (the access token may have expired), resolves the tenant from the company code and rotates
+  the token. An old token presented again ends the session (possible theft), except within
+  30 s of a rotation (two tabs racing). Access tokens carry `sid`; tenant resolution rejects a
+  token whose session ended or expired with `auth.session-ended`, so sign-out, ending a session
+  and a password reset apply at once. Tokens without `sid` (test and future embed tokens) skip
+  the check. Lockout: 5 wrong passwords lock the account for 15 minutes; a locked account gets
+  `auth.invalid-credentials` like a wrong password (ADR-017 wins over the design kit's lockout
+  message). Reset links are `PasswordReset` rows (hash only, 30 minutes, single use, once a
+  minute per user); a reset sets the password, unlocks the account and ends every session.
+  Sessions last 30 days idle with "keep me signed in", otherwise 12 hours, and 90 days at most.
+  The portal keeps the access token in circuit memory and the refresh token in Data
+  Protection-encrypted browser storage, never in cookies. Its generated clients are built per
+  circuit with a handler that adds the bearer token and forwards the browser's IP and User-Agent.
+- Consequences: `AuthController.RefreshAsync`, `RequestPasswordResetAsync` and
+  `ResetPasswordAsync` join the ADR-017 list. Every authenticated request costs one session
+  lookup by primary key. Production must list the portal as a known proxy (forwarded headers)
+  so the API sees browser IPs, and persist the portal's Data Protection key ring.

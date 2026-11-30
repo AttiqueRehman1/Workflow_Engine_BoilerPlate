@@ -33,4 +33,22 @@
   <data name="Verification_Ignore" xml:space="preserve">
     <value>إذا لم تقم بتسجيل هذه الشركة، فتجاهل هذه الرسالة.</value>
   </data>
+  <data name="PasswordReset_Subject" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور لـ {0}</value>
+  </data>
+  <data name="PasswordReset_Greeting" xml:space="preserve">
+    <value>مرحبًا {0}،</value>
+  </data>
+  <data name="PasswordReset_Intro" xml:space="preserve">
+    <value>تلقّينا طلبًا لإعادة تعيين كلمة المرور الخاصة بك في {0}. اختر كلمة مرور جديدة من الزر أدناه.</value>
+  </data>
+  <data name="PasswordReset_Button" xml:space="preserve">
+    <value>اختيار كلمة مرور جديدة</value>
+  </data>
+  <data name="PasswordReset_Expiry" xml:space="preserve">
+    <value>يعمل الرابط مرة واحدة فقط وتنتهي صلاحيته في {0:f} بالتوقيت العالمي.</value>
+  </data>
+  <data name="PasswordReset_Ignore" xml:space="preserve">
+    <value>إذا لم تطلب ذلك، فتجاهل هذه الرسالة. ستبقى كلمة المرور كما هي.</value>
+  </data>
 </root>

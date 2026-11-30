@@ -26,8 +26,12 @@ public static class DependencyInjection
         services.AddSingleton<IValidator<VerifyEmailCommand>, VerifyEmailValidator>();
         services.AddSingleton<IValidator<ResendVerificationCommand>, ResendVerificationValidator>();
         services.AddSingleton<IValidator<SignInCommand>, SignInValidator>();
+        services.AddSingleton<IValidator<RefreshSessionCommand>, RefreshSessionValidator>();
+        services.AddSingleton<IValidator<RequestPasswordResetCommand>, RequestPasswordResetValidator>();
+        services.AddSingleton<IValidator<ResetPasswordCommand>, ResetPasswordValidator>();
 
         services.AddScoped<VerificationEmailIssuer>();
+        services.AddScoped<SessionTokenIssuer>();
 
         services.AddScoped<IQueryHandler<ListAuditLogsQuery, PagedResponse<AuditLogEntryResponse>>, ListAuditLogsHandler>();
         services.AddScoped<ICommandHandler<RegisterCompanyCommand, RegisterCompanyResponse>, RegisterCompanyHandler>();
@@ -35,6 +39,12 @@ public static class DependencyInjection
         services.AddScoped<ICommandHandler<ResendVerificationCommand, bool>, ResendVerificationHandler>();
         services.AddScoped<IQueryHandler<CheckCompanyCodeQuery, CompanyCodeAvailabilityResponse>, CheckCompanyCodeHandler>();
         services.AddScoped<ICommandHandler<SignInCommand, SignInResponse>, SignInHandler>();
+        services.AddScoped<ICommandHandler<RefreshSessionCommand, SignInResponse>, RefreshSessionHandler>();
+        services.AddScoped<ICommandHandler<SignOutCommand, bool>, SignOutHandler>();
+        services.AddScoped<IQueryHandler<ListSessionsQuery, PagedResponse<SessionResponse>>, ListSessionsHandler>();
+        services.AddScoped<ICommandHandler<EndSessionCommand, bool>, EndSessionHandler>();
+        services.AddScoped<ICommandHandler<RequestPasswordResetCommand, bool>, RequestPasswordResetHandler>();
+        services.AddScoped<ICommandHandler<ResetPasswordCommand, bool>, ResetPasswordHandler>();
         services.AddScoped<IQueryHandler<GetCompanyQuery, CompanyResponse>, GetCompanyHandler>();
 
         return services;

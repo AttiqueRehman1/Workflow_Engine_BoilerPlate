@@ -8,4 +8,7 @@ public static class WfeClaimTypes
     public const string Email = "email";
     public const string TenantId = "tenant_id";
     public const string Role = "role";
+
+    /// <summary>The portal session. A token that carries one works only while that session is active (ADR-018).</summary>
+    public const string SessionId = "sid";
 }

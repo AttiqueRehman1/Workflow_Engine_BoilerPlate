@@ -30,6 +30,8 @@ libraries, Hangfire or tenants' business concepts.
 | **Tenant** | A customer company: code, profile, brand colour, status (Pending, Active, Suspended), environment (Sandbox, Live). The tenant itself, so not `ITenantOwned`. |
 | EmailVerification | Hashed link token and 6-digit code that activate a Pending tenant (single use, expires, revoked after 5 wrong codes). |
 | PortalUser | Company portal user. ASP.NET Core Identity type in Infrastructure (ADR-014); use cases reach it through `IPortalUserAccounts`. |
+| PortalSession | One signed-in browser: hashes of the current and previous refresh token, idle and absolute expiry, end reason (ADR-018). |
+| PasswordReset | Hashed single-use reset link of a portal user (30 minutes, revoked by a newer one). |
 | ApiClient | A host app credential for a tenant (hashed key, scopes). |
 | **EntityType** | Registered business record type, fields as JSON schema, version. |
 | **Connector** | Host webhook endpoint: URL, auth type, timeout, retry policy. |

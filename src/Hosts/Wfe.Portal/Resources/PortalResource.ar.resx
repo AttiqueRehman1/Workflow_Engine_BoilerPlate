@@ -297,4 +297,139 @@
   <data name="Summary_NotSet" xml:space="preserve">
     <value>غير محدد</value>
   </data>
+  <data name="Nav_Sessions" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="Shell_SignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Shell_Loading" xml:space="preserve">
+    <value>جارٍ التحميل…</value>
+  </data>
+  <data name="SignIn_Title" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="SignIn_Heading" xml:space="preserve">
+    <value>مرحبًا بعودتك</value>
+  </data>
+  <data name="SignIn_Description" xml:space="preserve">
+    <value>سجّل الدخول إلى مساحة عمل شركتك.</value>
+  </data>
+  <data name="SignIn_KeepSignedIn" xml:space="preserve">
+    <value>إبقائي مسجّلًا للدخول</value>
+  </data>
+  <data name="SignIn_Forgot" xml:space="preserve">
+    <value>نسيت كلمة المرور؟</value>
+  </data>
+  <data name="SignIn_Button" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="SignIn_NewHere" xml:space="preserve">
+    <value>جديد على FlowEngine؟</value>
+  </data>
+  <data name="SignIn_Register" xml:space="preserve">
+    <value>سجّل شركتك</value>
+  </data>
+  <data name="SignIn_ShowPassword" xml:space="preserve">
+    <value>إظهار كلمة المرور</value>
+  </data>
+  <data name="SignIn_HidePassword" xml:space="preserve">
+    <value>إخفاء كلمة المرور</value>
+  </data>
+  <data name="SignIn_CompanyNotFound" xml:space="preserve">
+    <value>لم نعثر على رمز الشركة هذا.</value>
+  </data>
+  <data name="Forgot_Title" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="Forgot_Description" xml:space="preserve">
+    <value>أدخل رمز الشركة وبريد العمل. سنرسل إليك رابطًا لاختيار كلمة مرور جديدة.</value>
+  </data>
+  <data name="Forgot_Button" xml:space="preserve">
+    <value>إرسال رابط إعادة التعيين</value>
+  </data>
+  <data name="Forgot_SentTitle" xml:space="preserve">
+    <value>تحقّق من بريدك الإلكتروني</value>
+  </data>
+  <data name="Forgot_SentBody" xml:space="preserve">
+    <value>إذا كان {0} مرتبطًا بحساب، فقد أرسلنا إليه رابطًا لاختيار كلمة مرور جديدة. يعمل الرابط مرة واحدة وتنتهي صلاحيته خلال 30 دقيقة.</value>
+  </data>
+  <data name="Forgot_BackToSignIn" xml:space="preserve">
+    <value>العودة إلى تسجيل الدخول</value>
+  </data>
+  <data name="Reset_Title" xml:space="preserve">
+    <value>اختر كلمة مرور جديدة</value>
+  </data>
+  <data name="Reset_Description" xml:space="preserve">
+    <value>يؤدي حفظها إلى تسجيل خروجك من جميع الأجهزة. ثم سجّل الدخول بكلمة المرور الجديدة.</value>
+  </data>
+  <data name="Field_NewPassword" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="Reset_Button" xml:space="preserve">
+    <value>حفظ كلمة المرور الجديدة</value>
+  </data>
+  <data name="Reset_DoneTitle" xml:space="preserve">
+    <value>تم تغيير كلمة المرور</value>
+  </data>
+  <data name="Reset_DoneBody" xml:space="preserve">
+    <value>سجّل الدخول بكلمة المرور الجديدة.</value>
+  </data>
+  <data name="Reset_MissingLink" xml:space="preserve">
+    <value>افتح هذه الصفحة من الرابط الموجود في رسالة إعادة التعيين.</value>
+  </data>
+  <data name="Reset_RequestNew" xml:space="preserve">
+    <value>طلب رابط جديد</value>
+  </data>
+  <data name="Sessions_Title" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="Sessions_Description" xml:space="preserve">
+    <value>المتصفحات المسجّل دخولها إلى حسابك. أنهِ أي جلسة لا تعرفها.</value>
+  </data>
+  <data name="Sessions_Device" xml:space="preserve">
+    <value>الجهاز</value>
+  </data>
+  <data name="Sessions_IpAddress" xml:space="preserve">
+    <value>عنوان IP</value>
+  </data>
+  <data name="Sessions_SignedIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Sessions_LastActive" xml:space="preserve">
+    <value>آخر نشاط</value>
+  </data>
+  <data name="Sessions_Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Sessions_ThisDevice" xml:space="preserve">
+    <value>هذا الجهاز</value>
+  </data>
+  <data name="Sessions_End" xml:space="preserve">
+    <value>إنهاء الجلسة</value>
+  </data>
+  <data name="Sessions_ConfirmTitle" xml:space="preserve">
+    <value>إنهاء هذه الجلسة؟</value>
+  </data>
+  <data name="Sessions_ConfirmBody" xml:space="preserve">
+    <value>سيتم تسجيل خروج {0} فورًا ويجب تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Sessions_Ended" xml:space="preserve">
+    <value>تم إنهاء الجلسة</value>
+  </data>
+  <data name="Sessions_Empty" xml:space="preserve">
+    <value>لا توجد جلسات نشطة.</value>
+  </data>
+  <data name="Sessions_Retry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="Sessions_UnknownDevice" xml:space="preserve">
+    <value>متصفح غير معروف</value>
+  </data>
+  <data name="Sessions_DeviceFormat" xml:space="preserve">
+    <value>{0} على {1}</value>
+  </data>
+  <data name="Sessions_TimeUtc" xml:space="preserve">
+    <value>{0:d MMM yyyy، HH:mm} (UTC)</value>
+  </data>
 </root>

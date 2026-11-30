@@ -1,7 +1,14 @@
 @* Company portal shell. Menu items appear as their features are built and are hidden
-   (not disabled) for users whose role cannot use them (design doc 10). *@
+   (not disabled) for users whose role cannot use them (design doc 10).
+   Signed-in pages render only after the session is restored from browser storage; without a
+   session the user goes to sign-in and comes back afterwards, in embed mode too. Pages marked
+   [AllowAnonymous] (not found, error) render at once. The API enforces access either way. *@
 @inherits LayoutComponentBase
+@implements IDisposable
+@using Microsoft.AspNetCore.Authorization
 @inject IStringLocalizer<PortalResource> P
+@inject UserSession Session
+@inject NavigationManager Nav
 
 <AppShell Tagline="@P["Portal_Tagline"]">
     <Navigation Context="expanded">
@@ -10,7 +17,95 @@
             <RadzenPanelMenuItem Text="@P["Nav_Dashboard"]" Icon="space_dashboard" Path="/" title="@P["Nav_Dashboard"]" />
         </RadzenPanelMenu>
     </Navigation>
+    <TopBarActions>
+        @if (Session.User is { } user)
+        {
+            <span class="wfe-user" title="@user.Email">
+                <RadzenIcon Icon="account_circle" aria-hidden="true" />
+                <span class="wfe-only-desktop">@user.FullName</span>
+            </span>
+            <RadzenButton Icon="devices" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Medium" class="wfe-icon-btn wfe-btn-sessions"
+                          Click="OpenSessions" title="@P["Nav_Sessions"]" aria-label="@P["Nav_Sessions"]" />
+            <RadzenButton Icon="logout" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Medium" class="wfe-icon-btn wfe-btn-signout"
+                          Click="SignOutAsync" title="@P["Shell_SignOut"]" aria-label="@P["Shell_SignOut"]" />
+        }
+    </TopBarActions>
     <ChildContent>
-        @Body
+        @if (_ready || IsPublicPage)
+        {
+            @Body
+        }
+        else
+        {
+            <div class="wfe-gate" role="status">
+                <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" />
+                <span class="wfe-sr-only">@P["Shell_Loading"]</span>
+            </div>
+        }
     </ChildContent>
 </AppShell>
+<RadzenDialog />
+<RadzenNotification />
+
+@code {
+    private bool _ready;
+    private bool _leaving;
+
+    /// <summary>Cascaded by <c>Routes</c>, to tell public pages from signed-in ones.</summary>
+    [CascadingParameter]
+    public RouteData? Route { get; set; }
+
+    private bool IsPublicPage => Route?.PageType.IsDefined(typeof(AllowAnonymousAttribute), inherit: true) == true;
+
+    protected override void OnInitialized() => Session.Changed += OnSessionChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !RendererInfo.IsInteractive)
+        {
+            return;
+        }
+
+        if (await Session.RestoreAsync(CancellationToken.None))
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+        else if (!IsPublicPage)
+        {
+            GoToSignIn();
+        }
+    }
+
+    private void OnSessionChanged(object? sender, EventArgs e) => _ = InvokeAsync(() =>
+    {
+        // The session ended elsewhere (signed out in another tab, ended from the sessions list,
+        // password reset): back to sign-in, returning here afterwards.
+        if (_ready && !Session.IsSignedIn && !_leaving && !IsPublicPage)
+        {
+            GoToSignIn();
+            return;
+        }
+
+        StateHasChanged();
+    });
+
+    private void GoToSignIn()
+    {
+        _ready = false;
+        _leaving = true;
+        Nav.NavigateTo(SignInLinks.SignInFor(Nav), replace: true);
+    }
+
+    private void OpenSessions() => Nav.NavigateTo("/account/sessions");
+
+    private async Task SignOutAsync()
+    {
+        _leaving = true;
+        _ready = false;
+        await Session.SignOutAsync(CancellationToken.None);
+        Nav.NavigateTo(SignInLinks.SignInPath);
+    }
+
+    public void Dispose() => Session.Changed -= OnSessionChanged;
+}

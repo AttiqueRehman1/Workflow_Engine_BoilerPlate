@@ -1,0 +1,32 @@
+@* Confirmation for a destructive action (design doc 05 rule 3): red circle icon, the
+   consequence, "You can't undo this.", Cancel (ghost) and a Danger button with the same verb.
+   Open with DialogService.OpenAsync<ConfirmDialog>(title, parameters, new DialogOptions { Width = "440px" });
+   the dialog closes with true when confirmed. *@
+@inject DialogService Dialogs
+@inject IStringLocalizer<SharedResource> L
+
+<div class="wfe-confirm">
+    <span class="wfe-confirm-icon" aria-hidden="true"><RadzenIcon Icon="@Icon" /></span>
+    <div class="wfe-confirm-text">
+        <p>@Message</p>
+        <p class="wfe-confirm-undo">@L["Confirm_CannotUndo"]</p>
+    </div>
+</div>
+<div class="wfe-confirm-actions">
+    <RadzenButton Text="@L["Confirm_Cancel"]" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" class="wfe-btn-cancel" Click="@(() => Dialogs.Close(false))" />
+    <RadzenButton Text="@ConfirmText" Icon="@Icon" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Filled" class="wfe-btn-confirm" Click="@(() => Dialogs.Close(true))" />
+</div>
+
+@code {
+    /// <summary>The consequence in one or two sentences.</summary>
+    [Parameter, EditorRequired]
+    public string Message { get; set; } = string.Empty;
+
+    /// <summary>The verb of the action, for example "End session".</summary>
+    [Parameter, EditorRequired]
+    public string ConfirmText { get; set; } = string.Empty;
+
+    /// <summary>The action's icon from the icon map (doc 06).</summary>
+    [Parameter]
+    public string Icon { get; set; } = "delete";
+}

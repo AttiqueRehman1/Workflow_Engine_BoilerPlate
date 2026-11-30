@@ -2,11 +2,11 @@
 
 ## Project Context
 
-Initialized 2026-11-29. **Phase 1. Features 1 (Project foundation) and 2 (Company registration) are Done. Next: feature 3, Login and sessions** (use `implement-feature`).
+Initialized 2026-11-29. **Phase 1. Features 1 (Project foundation), 2 (Company registration) and 3 (Login and sessions) are Done. Next: feature 4, Portal users, roles and invitations** (use `implement-feature`).
 
 - **UI library:** Radzen.Blazor only (ADR-013). Look and behaviour come from the design kit `project_requirements/design/CLAUDE.md`. The designer canvas is decided at feature 10.
-- **Identity:** ASP.NET Core Identity (user store in `Wfe.Infrastructure`, tables `wfe.PortalUsers*`) issuing JWT access tokens in headers (ADR-014). Feature 2 added the user store and a basic sign-in that refuses unverified companies; feature 3 adds refresh tokens, lockout, reset and sessions. SSO comes in feature 36.
-- **Anonymous endpoints:** only the ADR-017 list (`AnonymousEndpoints`), each rate limited per IP; registration and resend pass `IBotCheck`. The pass-through bot check is allowed in Development and tests only; a real provider adapter is needed before any other environment.
+- **Identity:** ASP.NET Core Identity (user store in `Wfe.Infrastructure`, tables `wfe.PortalUsers*`) issuing JWT access tokens in headers (ADR-014). Feature 3 adds rotating refresh tokens, `sid`-checked sessions, lockout and password reset (ADR-018); the portal keeps tokens out of cookies. SSO comes in feature 36.
+- **Anonymous endpoints:** only the ADR-017/018 list (`AnonymousEndpoints`), each rate limited per IP; registration, resend and forgot-password pass `IBotCheck`. The pass-through bot check is allowed in Development and tests only; a real provider adapter is needed before any other environment.
 - **Email:** written to `OutboxEvents` in the same transaction and delivered by `Wfe.Worker`. Development writes .eml files to `%TEMP%/wfe-mail` (`Email:PickupDirectory`); an SMTP or provider adapter is still needed for real delivery.
 - **Schema:** code-first EF Core migrations from `InitialSchema` (ADR-015). The local database is `WORKFLOW_ENGINE_DEV` on the locally installed PostgreSQL 17. `Database:ConnectionString` and `Auth:SigningKey` live in `Wfe.Api` user secrets.
 - **Tests:** xUnit v3 on Microsoft.Testing.Platform (ADR-016). Integration tests need Docker running, or `WFE_TEST_DATABASE` pointing at a `*_test` database.

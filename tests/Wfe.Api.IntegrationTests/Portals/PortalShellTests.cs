@@ -175,6 +175,65 @@ public sealed class PortalShellTests : IAsyncLifetime
         Should.Throw<Exception>(() => factory.CreateClient()).ToString().ShouldContain("frame-ancestors");
     }
 
+    [Fact]
+    public async Task SignIn_InEnglish_RendersTheSplitLayoutWithoutTheShell()
+    {
+        var html = await GetHtmlAsync("/signin?culture=en");
+
+        html.ShouldContain("wfe-signin-brand");
+        html.ShouldContain("id=\"companyCode\"");
+        html.ShouldContain("id=\"email\"");
+        html.ShouldContain("id=\"password\"");
+        html.ShouldContain("Keep me signed in");
+        html.ShouldContain("Forgot password?");
+        html.ShouldNotContain("wfe-sidebar");
+    }
+
+    [Fact]
+    public async Task SignIn_InArabic_RendersRightToLeft()
+    {
+        var html = await GetHtmlAsync("/signin?culture=ar");
+
+        html.ShouldContain("dir=\"rtl\"");
+        html.ShouldContain("تسجيل الدخول");
+        html.ShouldContain("إبقائي مسجّلًا للدخول");
+    }
+
+    [Theory]
+    [InlineData("/signin?embed=true")]
+    [InlineData("/forgot-password?embed=true")]
+    [InlineData("/reset-password?company=acme&token=abc")]
+    public async Task SignInPages_RenderAndAllowFramingBySelfAndConfiguredOriginsOnly(string path)
+    {
+        var response = await _factory.CreateClient().GetAsync(new Uri(path, UriKind.Relative), TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        response.Headers.GetValues("Content-Security-Policy").ShouldHaveSingleItem()
+            .ShouldBe("frame-ancestors 'self' http://localhost:5500");
+        response.Headers.Contains("X-Frame-Options").ShouldBeFalse();
+        // Only the antiforgery cookie of the <form> may be set; no session or token cookie (ADR-018).
+        var cookies = response.Headers.TryGetValues("Set-Cookie", out var values) ? values.ToList() : [];
+        cookies.ShouldAllBe(c => c.StartsWith(".AspNetCore.Antiforgery.", StringComparison.Ordinal), "signing in must not depend on cookies inside an iframe");
+    }
+
+    [Fact]
+    public async Task IframeTestPage_FramesSignInInBothLanguages()
+    {
+        var html = await GetHtmlAsync("/iframe-test.html");
+
+        html.ShouldContain("<iframe src=\"/signin?culture=en&amp;embed=true\"");
+        html.ShouldContain("<iframe src=\"/signin?culture=ar&amp;embed=true\"");
+    }
+
+    [Fact]
+    public async Task Home_BeforeTheSessionIsRestored_ShowsTheShellButNotThePage()
+    {
+        var html = await GetHtmlAsync("/?culture=en");
+
+        html.ShouldContain("wfe-gate");
+        html.ShouldNotContain("wfe-page-head");
+    }
+
     private async Task<string> GetHtmlAsync(string path)
     {
         var response = await _factory.CreateClient().GetAsync(new Uri(path, UriKind.Relative), TestContext.Current.CancellationToken);

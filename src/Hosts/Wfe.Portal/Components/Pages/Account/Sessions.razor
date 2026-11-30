@@ -1,0 +1,154 @@
+@page "/account/sessions"
+@using Wfe.Client.Manage
+@inject IStringLocalizer<PortalResource> P
+@inject IStringLocalizer<SharedResource> L
+@inject IAuthClient Auth
+@inject DialogService Dialogs
+@inject NotificationService Notifications
+
+@* The signed-in user's sessions (feature 3): one row per signed-in browser, newest activity
+   first. Ending a session signs that browser out at once (ADR-018). *@
+
+<PageTitle>@P["Sessions_Title"] · @L["App_Name"]</PageTitle>
+
+<PageHeader Title="@P["Sessions_Title"]" Description="@P["Sessions_Description"]" Breadcrumbs="@Crumbs" />
+
+<RadzenCard class="wfe-card">
+    @if (_problem is not null && _items is null)
+    {
+        <div class="wfe-empty">
+            <ProblemDetailsAlert Problem="@_problem" />
+            <RadzenButton Text="@P["Sessions_Retry"]" Icon="refresh" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="ReloadAsync" />
+        </div>
+    }
+    else
+    {
+        <ProblemDetailsAlert Problem="@_problem" />
+        <RadzenDataGrid @ref="_grid" TItem="SessionResponse" Data="@_items" Count="@_total" LoadData="LoadAsync" IsLoading="@_loading"
+                        AllowPaging="true" PageSize="10" PageSizeOptions="@PageSizes" ShowPagingSummary="true"
+                        EmptyText="@P["Sessions_Empty"]" class="wfe-grid wfe-sessions">
+            <Columns>
+                <RadzenDataGridColumn TItem="SessionResponse" Title="@P["Sessions_Device"]">
+                    <Template Context="session">
+                        <span class="wfe-device">
+                            <RadzenIcon Icon="devices" aria-hidden="true" />
+                            <span>@Device(session.UserAgent)</span>
+                            @if (session.IsCurrent)
+                            {
+                                <RadzenBadge IsPill="true" BadgeStyle="BadgeStyle.Info" Text="@P["Sessions_ThisDevice"]" />
+                            }
+                        </span>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="SessionResponse" Title="@P["Sessions_IpAddress"]">
+                    <Template Context="session"><span dir="ltr">@(session.IpAddress ?? "—")</span></Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="SessionResponse" Title="@P["Sessions_SignedIn"]">
+                    <Template Context="session">@Time(session.CreatedAt)</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="SessionResponse" Title="@P["Sessions_LastActive"]">
+                    <Template Context="session">@Time(session.LastActiveAt)</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="SessionResponse" Title="@P["Sessions_Actions"]" CssClass="wfe-col-actions" HeaderCssClass="wfe-col-actions">
+                    <Template Context="session">
+                        @if (!session.IsCurrent)
+                        {
+                            <RadzenButton Text="@P["Sessions_End"]" Icon="logout" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Outlined" Size="ButtonSize.Small"
+                                          class="wfe-btn-end-session" Click="@(() => EndAsync(session))" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    }
+</RadzenCard>
+
+@code {
+    private static readonly int[] PageSizes = [10, 25, 50];
+
+    private RadzenDataGrid<SessionResponse>? _grid;
+    private IReadOnlyList<SessionResponse>? _items;
+    private int _total;
+    private bool _loading = true;
+    private ApiProblem? _problem;
+    private int _page = 1;
+    private int _pageSize = 10;
+
+    private IReadOnlyList<Breadcrumb> Crumbs => [new Breadcrumb(P["Sessions_Title"])];
+
+    private async Task LoadAsync(LoadDataArgs args)
+    {
+        _pageSize = args.Top is > 0 ? args.Top.Value : _pageSize;
+        _page = (args.Skip ?? 0) / _pageSize + 1;
+        await FetchAsync();
+    }
+
+    private async Task ReloadAsync()
+    {
+        _problem = null;
+        _items = null;
+        await FetchAsync();
+    }
+
+    private async Task FetchAsync()
+    {
+        _loading = true;
+        try
+        {
+            var result = await Auth.ListSessionsAsync(_page, _pageSize, CancellationToken.None);
+            _items = result.Items;
+            _total = (int)Math.Min(result.Total, int.MaxValue);
+            _problem = null;
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            _problem = ApiProblem.From(ex);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task EndAsync(SessionResponse session)
+    {
+        object? confirmed = await Dialogs.OpenAsync<ConfirmDialog>(
+            P["Sessions_ConfirmTitle"],
+            new Dictionary<string, object?>
+            {
+                [nameof(ConfirmDialog.Message)] = string.Format(CultureInfo.CurrentCulture, P["Sessions_ConfirmBody"], Device(session.UserAgent)),
+                [nameof(ConfirmDialog.ConfirmText)] = P["Sessions_End"].Value,
+                [nameof(ConfirmDialog.Icon)] = "logout",
+            },
+            new DialogOptions { Width = "440px" });
+
+        if (confirmed is not true)
+        {
+            return;
+        }
+
+        try
+        {
+            await Auth.EndSessionAsync(session.Id, CancellationToken.None);
+            Notifications.Notify(NotificationSeverity.Success, P["Sessions_Ended"]);
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            _problem = ApiProblem.From(ex);
+        }
+
+        if (_grid is not null)
+        {
+            await _grid.Reload();
+        }
+    }
+
+    private string Device(string? userAgent) => DeviceName.From(userAgent) switch
+    {
+        { System: { } system } device => string.Format(CultureInfo.CurrentCulture, P["Sessions_DeviceFormat"], device.Browser, system),
+        { } device => device.Browser,
+        null => P["Sessions_UnknownDevice"],
+    };
+
+    private string Time(DateTimeOffset value) => string.Format(CultureInfo.CurrentCulture, P["Sessions_TimeUtc"], value.UtcDateTime);
+}

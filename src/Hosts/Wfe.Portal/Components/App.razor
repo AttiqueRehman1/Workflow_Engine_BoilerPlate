@@ -12,14 +12,22 @@
     <HeadOutlet @rendermode="InteractiveServer" />
 </head>
 <body>
-    <Routes @rendermode="InteractiveServer" />
+    <Routes @rendermode="InteractiveServer" ClientIpAddress="@ClientIpAddress" ClientUserAgent="@ClientUserAgent" />
     <script src="@Assets["_content/Radzen.Blazor/Radzen.Blazor.js"]"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>
 </html>
 
 @code {
+    /// <summary>The first (static) request of the page. The interactive circuit has no HttpContext.</summary>
+    [CascadingParameter]
+    public HttpContext? HttpContext { get; set; }
+
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
     private static string Direction => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+
+    private string? ClientIpAddress => HttpContext?.Connection.RemoteIpAddress?.ToString();
+
+    private string? ClientUserAgent => HttpContext?.Request.Headers.UserAgent.ToString();
 }

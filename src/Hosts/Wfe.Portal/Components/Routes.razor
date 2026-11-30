@@ -1,6 +1,21 @@
+@inject UserSession Session
+
 <Router AppAssembly="typeof(PortalAssembly).Assembly" NotFoundPage="typeof(Pages.NotFound)">
     <Found Context="routeData">
-        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+        <CascadingValue Value="routeData" IsFixed="false">
+            <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+        </CascadingValue>
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>
 </Router>
+
+@code {
+    /// <summary>The browser's address, from the first request (App.razor), forwarded to the API.</summary>
+    [Parameter]
+    public string? ClientIpAddress { get; set; }
+
+    [Parameter]
+    public string? ClientUserAgent { get; set; }
+
+    protected override void OnInitialized() => Session.SetClient(ClientIpAddress, ClientUserAgent);
+}

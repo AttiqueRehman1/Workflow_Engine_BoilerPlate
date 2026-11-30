@@ -4,4 +4,6 @@ namespace Wfe.Application.Abstractions;
 public interface IPortalLinks
 {
     Uri EmailVerification(string companyCode, string token);
+
+    Uri PasswordReset(string companyCode, string token);
 }

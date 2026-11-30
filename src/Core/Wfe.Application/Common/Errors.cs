@@ -28,6 +28,14 @@ public static class Errors
         };
     }
 
+    public static class Concurrency
+    {
+        public static readonly Error Conflict = new(
+            ProblemCodes.Conflict,
+            "Someone else changed this at the same time. Try again.",
+            ErrorType.Conflict);
+    }
+
     public static class Tenant
     {
         public static readonly Error Unresolved = new(
@@ -79,6 +87,26 @@ public static class Errors
             ProblemCodes.CompanyNotVerified,
             "Verify your company email before signing in.",
             ErrorType.Forbidden);
+
+        public static readonly Error Unauthenticated = new(
+            ProblemCodes.Unauthenticated,
+            "Sign in to continue.",
+            ErrorType.Unauthenticated);
+
+        public static readonly Error InvalidRefreshToken = new(
+            ProblemCodes.InvalidRefreshToken,
+            "Your session has ended. Sign in again.",
+            ErrorType.Unauthenticated);
+
+        public static readonly Error SessionNotFound = new(
+            ProblemCodes.SessionNotFound,
+            "This session does not exist or has already ended.",
+            ErrorType.NotFound);
+
+        public static readonly Error ResetLinkInvalid = new(
+            ProblemCodes.ResetLinkInvalid,
+            "This reset link is not valid or has expired. Request a new one.",
+            ErrorType.Validation);
 
         public static readonly Error CompanyNotFound = new(
             ProblemCodes.CompanyNotFound,

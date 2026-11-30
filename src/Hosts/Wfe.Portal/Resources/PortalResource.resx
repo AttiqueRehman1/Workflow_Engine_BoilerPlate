@@ -297,4 +297,139 @@
   <data name="Summary_NotSet" xml:space="preserve">
     <value>Not set</value>
   </data>
+  <data name="Nav_Sessions" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="Shell_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Shell_Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="SignIn_Title" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignIn_Heading" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="SignIn_Description" xml:space="preserve">
+    <value>Sign in to your company workspace.</value>
+  </data>
+  <data name="SignIn_KeepSignedIn" xml:space="preserve">
+    <value>Keep me signed in</value>
+  </data>
+  <data name="SignIn_Forgot" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="SignIn_Button" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignIn_NewHere" xml:space="preserve">
+    <value>New to FlowEngine?</value>
+  </data>
+  <data name="SignIn_Register" xml:space="preserve">
+    <value>Register your company</value>
+  </data>
+  <data name="SignIn_ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="SignIn_HidePassword" xml:space="preserve">
+    <value>Hide password</value>
+  </data>
+  <data name="SignIn_CompanyNotFound" xml:space="preserve">
+    <value>We couldn't find this company code.</value>
+  </data>
+  <data name="Forgot_Title" xml:space="preserve">
+    <value>Reset your password</value>
+  </data>
+  <data name="Forgot_Description" xml:space="preserve">
+    <value>Enter your company code and work email. We'll email you a link to choose a new password.</value>
+  </data>
+  <data name="Forgot_Button" xml:space="preserve">
+    <value>Send reset link</value>
+  </data>
+  <data name="Forgot_SentTitle" xml:space="preserve">
+    <value>Check your email</value>
+  </data>
+  <data name="Forgot_SentBody" xml:space="preserve">
+    <value>If {0} belongs to an account, we sent it a link to choose a new password. The link works once and expires in 30 minutes.</value>
+  </data>
+  <data name="Forgot_BackToSignIn" xml:space="preserve">
+    <value>Back to sign in</value>
+  </data>
+  <data name="Reset_Title" xml:space="preserve">
+    <value>Choose a new password</value>
+  </data>
+  <data name="Reset_Description" xml:space="preserve">
+    <value>Saving it signs you out on every device. Then sign in with the new password.</value>
+  </data>
+  <data name="Field_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Reset_Button" xml:space="preserve">
+    <value>Save new password</value>
+  </data>
+  <data name="Reset_DoneTitle" xml:space="preserve">
+    <value>Password changed</value>
+  </data>
+  <data name="Reset_DoneBody" xml:space="preserve">
+    <value>Sign in with your new password.</value>
+  </data>
+  <data name="Reset_MissingLink" xml:space="preserve">
+    <value>Open this page from the link in the reset email.</value>
+  </data>
+  <data name="Reset_RequestNew" xml:space="preserve">
+    <value>Request a new link</value>
+  </data>
+  <data name="Sessions_Title" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="Sessions_Description" xml:space="preserve">
+    <value>Browsers that are signed in to your account. End any you don't recognise.</value>
+  </data>
+  <data name="Sessions_Device" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="Sessions_IpAddress" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="Sessions_SignedIn" xml:space="preserve">
+    <value>Signed in</value>
+  </data>
+  <data name="Sessions_LastActive" xml:space="preserve">
+    <value>Last active</value>
+  </data>
+  <data name="Sessions_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Sessions_ThisDevice" xml:space="preserve">
+    <value>This device</value>
+  </data>
+  <data name="Sessions_End" xml:space="preserve">
+    <value>End session</value>
+  </data>
+  <data name="Sessions_ConfirmTitle" xml:space="preserve">
+    <value>End this session?</value>
+  </data>
+  <data name="Sessions_ConfirmBody" xml:space="preserve">
+    <value>{0} is signed out at once and must sign in again.</value>
+  </data>
+  <data name="Sessions_Ended" xml:space="preserve">
+    <value>Session ended</value>
+  </data>
+  <data name="Sessions_Empty" xml:space="preserve">
+    <value>No active sessions.</value>
+  </data>
+  <data name="Sessions_Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Sessions_UnknownDevice" xml:space="preserve">
+    <value>Unknown browser</value>
+  </data>
+  <data name="Sessions_DeviceFormat" xml:space="preserve">
+    <value>{0} on {1}</value>
+  </data>
+  <data name="Sessions_TimeUtc" xml:space="preserve">
+    <value>{0:d MMM yyyy, HH:mm} UTC</value>
+  </data>
 </root>

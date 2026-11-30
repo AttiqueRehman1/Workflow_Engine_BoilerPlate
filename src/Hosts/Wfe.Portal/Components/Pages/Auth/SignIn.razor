@@ -1,0 +1,213 @@
+@page "/signin"
+@layout SignInLayout
+@using System.Net.Mail
+@using Microsoft.AspNetCore.WebUtilities
+@using Wfe.Client.Manage
+@using Wfe.Portal.Components.Pages.Registration
+@inject IStringLocalizer<PortalResource> P
+@inject IStringLocalizer<SharedResource> L
+@inject IAuthClient Auth
+@inject UserSession Session
+@inject ISessionStore Store
+@inject NavigationManager Navigation
+
+@* Sign-in (design doc 09, screenshot 01). Works inside a host app's iframe: tokens travel in
+   headers and the refresh token is kept in browser storage, never in cookies (ADR-018).
+   Wrong email, wrong password and a locked account show the same message (ADR-017). *@
+
+<PageTitle>@P["SignIn_Title"] · @L["App_Name"]</PageTitle>
+
+<div class="wfe-signin-form">
+    <div class="wfe-section-head">
+        <h1>@P["SignIn_Heading"]</h1>
+        <p>@P["SignIn_Description"]</p>
+    </div>
+
+    <form class="wfe-signin-fields" @onsubmit="SignInAsync" novalidate>
+        <div class="wfe-field">
+            <label for="companyCode">@P["Field_CompanyCode"]<span class="wfe-required">*</span></label>
+            <div class="wfe-prefix-input" dir="ltr">
+                <span>flowengine.app/</span>
+                <RadzenTextBox id="companyCode" @bind-Value="_companyCode" @bind-Value:after="@(() => ClearError("companyCode"))" MaxLength="24"
+                               autocomplete="organization" aria-describedby="companyCode-error" />
+            </div>
+            <FieldError Field="companyCode" Errors="@_errors" P="@P" />
+        </div>
+
+        <div class="wfe-field">
+            <label for="email">@P["Field_WorkEmail"]<span class="wfe-required">*</span></label>
+            <div class="wfe-input-icon">
+                <RadzenIcon Icon="mail" aria-hidden="true" />
+                <RadzenTextBox id="email" @bind-Value="_email" @bind-Value:after="@(() => ClearError("email"))" MaxLength="256" autocomplete="username"
+                               placeholder="name@company.com" dir="ltr" aria-describedby="email-error" />
+            </div>
+            <FieldError Field="email" Errors="@_errors" P="@P" />
+        </div>
+
+        <div class="wfe-field">
+            <div class="wfe-label-row">
+                <label for="password">@P["Field_Password"]<span class="wfe-required">*</span></label>
+                <a href="@ForgotHref">@P["SignIn_Forgot"]</a>
+            </div>
+            <div class="wfe-input-icon wfe-password">
+                <RadzenIcon Icon="lock" aria-hidden="true" />
+                @if (_showPassword)
+                {
+                    <RadzenTextBox id="password" @bind-Value="_password" @bind-Value:after="@(() => ClearError("password"))" autocomplete="current-password"
+                                   dir="ltr" aria-describedby="password-error" />
+                }
+                else
+                {
+                    <RadzenPassword id="password" @bind-Value="_password" @bind-Value:after="@(() => ClearError("password"))" autocomplete="current-password"
+                                    aria-describedby="password-error" />
+                }
+                <button type="button" class="wfe-password-toggle" @onclick="TogglePassword"
+                        aria-label="@(_showPassword ? P["SignIn_HidePassword"] : P["SignIn_ShowPassword"])" aria-pressed="@(_showPassword ? "true" : "false")">
+                    <RadzenIcon Icon="@(_showPassword ? "visibility_off" : "visibility")" aria-hidden="true" />
+                </button>
+            </div>
+            <FieldError Field="password" Errors="@_errors" P="@P" />
+        </div>
+
+        <div class="wfe-check">
+            @* RadzenCheckBox renders a div with role="checkbox", which <label for> cannot activate,
+               so the label toggles it itself and names it through aria-labelledby. *@
+            <RadzenCheckBox id="keepSignedIn" TValue="bool" @bind-Value="_keepSignedIn" aria-labelledby="keepSignedIn-label" />
+            <label id="keepSignedIn-label" @onclick="ToggleKeepSignedIn">@P["SignIn_KeepSignedIn"]</label>
+        </div>
+
+        <ProblemDetailsAlert Problem="@_problem" />
+
+        <RadzenButton ButtonType="ButtonType.Submit" Text="@P["SignIn_Button"]" Icon="login" ButtonStyle="ButtonStyle.Primary"
+                      class="wfe-btn-block wfe-btn-signin" IsBusy="@_busy" />
+    </form>
+
+    <p class="wfe-signin-alt">@P["SignIn_NewHere"] <a href="@RegisterHref">@P["SignIn_Register"]</a></p>
+</div>
+
+@code {
+    private string _companyCode = string.Empty;
+    private string _email = string.Empty;
+    private string _password = string.Empty;
+    private bool _keepSignedIn = true;
+    private bool _showPassword;
+    private bool _busy;
+    private ApiProblem? _problem;
+    private Dictionary<string, string> _errors = new(StringComparer.Ordinal);
+
+    /// <summary>The local page to open after signing in.</summary>
+    [SupplyParameterFromQuery(Name = SignInLinks.ReturnQueryKey)]
+    public string? ReturnPath { get; set; }
+
+    /// <summary>Prefills the company code, for example from a link in an email.</summary>
+    [SupplyParameterFromQuery(Name = "company")]
+    public string? Company { get; set; }
+
+    [SupplyParameterFromQuery(Name = EmbedMode.QueryKey)]
+    public string? Embed { get; set; }
+
+    private bool IsEmbed => string.Equals(Embed, "true", StringComparison.OrdinalIgnoreCase);
+
+    private string ForgotHref => SignInLinks.Keep(
+        string.IsNullOrEmpty(_companyCode) ? "/forgot-password" : QueryHelpers.AddQueryString("/forgot-password", "company", _companyCode),
+        IsEmbed);
+
+    private string RegisterHref => SignInLinks.Keep("/register", IsEmbed);
+
+    protected override void OnInitialized() => _companyCode = Company?.Trim().ToLowerInvariant() ?? string.Empty;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !RendererInfo.IsInteractive)
+        {
+            return;
+        }
+
+        // Already signed in on this browser: continue where the user wanted to go.
+        if (await Session.RestoreAsync(CancellationToken.None))
+        {
+            Navigation.NavigateTo(SignInLinks.AfterSignIn(ReturnPath, IsEmbed), replace: true);
+            return;
+        }
+
+        if (string.IsNullOrEmpty(_companyCode) && await Store.LoadLastCompanyAsync() is { Length: > 0 } last)
+        {
+            _companyCode = last;
+            StateHasChanged();
+        }
+    }
+
+    private void ClearError(string field) => _errors.Remove(field);
+
+    private void TogglePassword() => _showPassword = !_showPassword;
+
+    private void ToggleKeepSignedIn() => _keepSignedIn = !_keepSignedIn;
+
+    private Dictionary<string, string> Validate()
+    {
+        var errors = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (!RegistrationForm.IsCompanyCode(_companyCode.Trim().ToLowerInvariant()))
+        {
+            errors["companyCode"] = string.IsNullOrWhiteSpace(_companyCode) ? "Validation_Required" : "Validation_CompanyCode";
+        }
+
+        var email = _email.Trim();
+        if (!MailAddress.TryCreate(email, out var address) || address.Address != email)
+        {
+            errors["email"] = string.IsNullOrEmpty(email) ? "Validation_Required" : "Validation_Email";
+        }
+
+        if (string.IsNullOrEmpty(_password))
+        {
+            errors["password"] = "Validation_Required";
+        }
+
+        return errors;
+    }
+
+    private async Task SignInAsync()
+    {
+        if (_busy)
+        {
+            return;
+        }
+
+        _problem = null;
+        _errors = Validate();
+        if (_errors.Count > 0)
+        {
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            var tokens = await Auth.SignInAsync(
+                new SignInRequest(
+                    companyCode: _companyCode.Trim().ToLowerInvariant(),
+                    email: _email.Trim(),
+                    password: _password,
+                    rememberMe: _keepSignedIn),
+                CancellationToken.None);
+
+            await Session.StartAsync(tokens, _keepSignedIn);
+            Navigation.NavigateTo(SignInLinks.AfterSignIn(ReturnPath, IsEmbed));
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            var problem = ApiProblem.From(ex);
+            if (problem.Code == "auth.company-not-found")
+            {
+                _errors["companyCode"] = "SignIn_CompanyNotFound";
+            }
+            else
+            {
+                _problem = problem;
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

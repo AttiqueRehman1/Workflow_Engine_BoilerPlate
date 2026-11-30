@@ -10,4 +10,10 @@ public interface IUnitOfWork
     /// (a concurrent duplicate). Nothing is saved in that case.
     /// </summary>
     Task<string?> TryCommitAsync(CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Commits unless a row this use case read was changed by another request in the meantime
+    /// (optimistic concurrency). Returns false and saves nothing in that case.
+    /// </summary>
+    Task<bool> CommitIfUnchangedAsync(CancellationToken cancellationToken);
 }

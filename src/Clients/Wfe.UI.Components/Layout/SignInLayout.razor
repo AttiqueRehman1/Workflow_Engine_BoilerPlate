@@ -1,0 +1,38 @@
+@* Split layout for sign-in and the password screens (design doc 09, screenshot 01): navy brand
+   panel with the headline, a 3-step sample flow and footer on the start side; the form, max
+   400 px, with the EN | عربي toggle on the end side. On mobile the brand panel is hidden and a
+   small logo sits top-left (top-right in RTL). *@
+@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> L
+
+<div class="wfe-signin">
+    <aside class="wfe-signin-brand">
+        <div class="wfe-signin-brand-top">
+            <span class="wfe-auth-logo" aria-hidden="true"><RadzenIcon Icon="account_tree" /></span>
+            <span>@L["App_Name"]</span>
+        </div>
+        <div class="wfe-signin-pitch">
+            <p class="wfe-signin-headline">@L["SignIn_Headline"]</p>
+            <p>@L["SignIn_Pitch"]</p>
+            <ol class="wfe-signin-flow" aria-label="@L["SignIn_SampleFlow"]">
+                <li><RadzenIcon Icon="send" aria-hidden="true" />@L["SignIn_FlowSubmit"]</li>
+                <li><RadzenIcon Icon="rate_review" aria-hidden="true" />@L["SignIn_FlowReview"]</li>
+                <li><RadzenIcon Icon="check_circle" aria-hidden="true" />@L["SignIn_FlowApprove"]</li>
+            </ol>
+        </div>
+        <p class="wfe-signin-foot">@L["SignIn_Footer"]</p>
+    </aside>
+    <div class="wfe-signin-main">
+        <header class="wfe-signin-top">
+            <a class="wfe-auth-brand wfe-only-mobile" href="/">
+                <span class="wfe-auth-logo" aria-hidden="true"><RadzenIcon Icon="account_tree" /></span>
+                <span class="wfe-auth-brand-name">@L["App_Name"]</span>
+            </a>
+            <span class="wfe-spacer"></span>
+            <LanguageToggle />
+        </header>
+        <main id="main" class="wfe-signin-content">
+            @Body
+        </main>
+    </div>
+</div>

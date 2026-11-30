@@ -1,6 +1,6 @@
 @* Layout for the registration screens (design doc 09, screenshots 02-05): no sidebar; white top
    bar with logo, product name and "Company registration", the EN | عربي toggle and "Already
-   registered? Sign in"; content max 1120 px. Sign-in gets its own split layout in feature 3. *@
+   registered? Sign in"; content max 1120 px. Sign-in uses SignInLayout. *@
 @inherits LayoutComponentBase
 @inject IStringLocalizer<SharedResource> L
 
@@ -21,6 +21,6 @@
 </div>
 
 @code {
-    /// <summary>The sign-in screen (feature 3).</summary>
+    /// <summary>The sign-in screen.</summary>
     private const string SignInPath = "/signin";
 }

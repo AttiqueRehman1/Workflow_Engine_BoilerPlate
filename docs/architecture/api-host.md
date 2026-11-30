@@ -13,7 +13,8 @@ It also hosts the SignalR hub for live inbox updates.
 2. Request/response types come from `Wfe.Contracts`. Never return domain entities.
 3. Every endpoint has explicit `[Authorize(Policy = ...)]`. No anonymous endpoints
    except health checks, the OpenAPI document (non-production only) and the named
-   sign-up and sign-in endpoints of ADR-017 (rate limited, bot-checked).
+   sign-up, sign-in, refresh and password-reset endpoints of ADR-017 and ADR-018
+   (rate limited, bot-checked where a person fills in a form).
 4. Every endpoint documents its responses (`ProducesResponseType`) so the
    generated client is accurate.
 5. All `Result` failures map through one `ResultToProblemDetails` mapper.
