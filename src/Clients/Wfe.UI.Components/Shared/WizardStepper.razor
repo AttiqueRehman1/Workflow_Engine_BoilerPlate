@@ -1,0 +1,45 @@
+@* Wizard stepper (design doc 09, screenshots 02-05): number, title and description per step,
+   joined by lines. Done steps show a green check and a green line; the current step has a
+   brand ring. On mobile only the current step shows its title. *@
+<ol class="wfe-stepper" aria-label="@Label">
+    @for (var i = 0; i < Steps.Count; i++)
+    {
+        var index = i;
+        var state = index < Current ? "done" : index == Current ? "current" : "todo";
+        @if (index > 0)
+        {
+            <li class="wfe-step-line @(index <= Current ? "wfe-step-line-done" : null)" aria-hidden="true"></li>
+        }
+        <li class="wfe-step wfe-step-@state" aria-current="@(state == "current" ? "step" : null)">
+            <span class="wfe-step-dot" aria-hidden="true">
+                @if (state == "done")
+                {
+                    <RadzenIcon Icon="check" />
+                }
+                else
+                {
+                    @(index + 1)
+                }
+            </span>
+            <span class="wfe-step-text">
+                <strong>@Steps[index].Title</strong>
+                @if (Steps[index].Description is { } description)
+                {
+                    <small>@description</small>
+                }
+            </span>
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<WizardStep> Steps { get; set; } = [];
+
+    /// <summary>Zero-based index of the current step. Steps before it are done.</summary>
+    [Parameter]
+    public int Current { get; set; }
+
+    [Parameter]
+    public string? Label { get; set; }
+}

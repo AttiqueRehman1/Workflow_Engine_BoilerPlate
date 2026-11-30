@@ -1,0 +1,49 @@
+@* The page header every authenticated page uses (design doc 04): breadcrumb, title,
+   one-line description on the start side; actions on the end side, primary action last. *@
+@inject IStringLocalizer<SharedResource> L
+
+<header class="wfe-page-head">
+    <div class="wfe-page-head-text">
+        @if (Breadcrumbs.Count > 0)
+        {
+            <nav class="wfe-crumbs" aria-label="@L["Shell_Breadcrumb"]">
+                <a href="/" title="@L["Shell_Home"]" aria-label="@L["Shell_Home"]"><RadzenIcon Icon="home" /></a>
+                @foreach (var crumb in Breadcrumbs)
+                {
+                    <RadzenIcon Icon="chevron_right" class="wfe-flip-rtl" aria-hidden="true" />
+                    @if (crumb.Href is null)
+                    {
+                        <span>@crumb.Text</span>
+                    }
+                    else
+                    {
+                        <a href="@crumb.Href">@crumb.Text</a>
+                    }
+                }
+            </nav>
+        }
+        <h1>@Title</h1>
+        @if (!string.IsNullOrEmpty(Description))
+        {
+            <p>@Description</p>
+        }
+    </div>
+    @if (Actions is not null)
+    {
+        <div class="wfe-page-actions">@Actions</div>
+    }
+</header>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Description { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<Breadcrumb> Breadcrumbs { get; set; } = [];
+
+    [Parameter]
+    public RenderFragment? Actions { get; set; }
+}

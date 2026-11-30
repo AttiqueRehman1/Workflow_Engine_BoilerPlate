@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entities · FlowEngine</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="entities.html">
+<div data-shell>
+  <div class="page-head">
+    <div>
+      <div class="crumbs"><span class="ms">home</span><a href="dashboard.html">Dashboard</a><span class="ms">chevron_right</span><span>Design</span><span class="ms">chevron_right</span><span>Entities</span></div>
+      <h1>Entities</h1>
+      <p>An entity is the record a workflow carries (a Case, a Policy). Its fields drive conditions, forms and assignments.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-open="schemaModal"><span class="ms">data_object</span>View JSON schema</button>
+      <button class="btn btn-primary hide-sm" data-open="entityModal"><span class="ms">add</span>New entity</button>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <div class="toolbar"><div class="input-icon" style="width:100%"><span class="ms">search</span><input type="search" placeholder="Search entities"></div></div>
+      <div class="ent-list">
+        <div class="ent-item active"><div class="ic"><span class="ms">gavel</span></div><div><strong>Case</strong><small>Cases · 9 fields</small></div><span class="badge b-success">Active</span></div>
+        <div class="ent-item"><div class="ic"><span class="ms">groups</span></div><div><strong>Case party</strong><small>Cases · 6 fields</small></div><span class="badge b-success">Active</span></div>
+        <div class="ent-item"><div class="ic"><span class="ms">shield</span></div><div><strong>Policy</strong><small>Policies · 14 fields</small></div><span class="badge b-success">Active</span></div>
+        <div class="ent-item"><div class="ic"><span class="ms">edit_document</span></div><div><strong>Endorsement</strong><small>Endorsements · 8 fields</small></div><span class="badge b-neutral">Draft</span></div>
+        <div class="ent-item"><div class="ic"><span class="ms">payments</span></div><div><strong>Claim</strong><small>Claims · 11 fields</small></div><span class="badge b-success">Active</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="cell-main"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">gavel</span></div>
+          <div><h2 id="entTitle">Case</h2><small class="muted">Module: Cases · Key <code>case</code> · Version 3</small></div></div>
+        <div class="page-actions">
+          <button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button>
+          <button class="icon-btn delete" title="Delete" aria-label="Delete"><span class="ms">delete</span></button>
+        </div>
+      </div>
+      <div class="tabs"><button class="tab active"><span class="ms sm">view_list</span>Fields</button><button class="tab"><span class="ms sm">rule</span>Validation</button><button class="tab"><span class="ms sm">link</span>Used by</button><button class="tab"><span class="ms sm">history</span>History</button></div>
+      <div class="toolbar">
+        <div class="input-icon"><span class="ms">search</span><input type="search" placeholder="Search fields"></div>
+        <div class="grow"></div>
+        <button class="btn btn-secondary btn-sm" data-add-field><span class="ms">add</span>Add field</button>
+      </div>
+      <div class="table-wrap"><table class="dt stack">
+        <thead><tr><th style="width:36px"></th><th>Field label</th><th>Key</th><th>Type</th><th>Required</th><th>Use in conditions</th><th>Actions</th></tr></thead>
+        <tbody id="fieldRows">
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Case number</strong></td><td data-label="Key"><code>caseNumber</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">tag</span>Text</span></td><td data-label="Required"><label class="switch"><input type="checkbox" checked></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox"></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Case type</strong></td><td data-label="Key"><code>caseType</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">arrow_drop_down_circle</span>Dropdown</span></td><td data-label="Required"><label class="switch"><input type="checkbox" checked></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox" checked></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Priority</strong></td><td data-label="Key"><code>priority</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">arrow_drop_down_circle</span>Dropdown</span></td><td data-label="Required"><label class="switch"><input type="checkbox" checked></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox" checked></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Filing date</strong></td><td data-label="Key"><code>filingDate</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">calendar_today</span>Date</span></td><td data-label="Required"><label class="switch"><input type="checkbox" checked></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox"></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Claim amount</strong></td><td data-label="Key"><code>claimAmount</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">payments</span>Decimal</span></td><td data-label="Required"><label class="switch"><input type="checkbox"></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox" checked></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Assigned lawyer</strong></td><td data-label="Key"><code>assignedLawyer</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">person</span>User</span></td><td data-label="Required"><label class="switch"><input type="checkbox"></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox"></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Urgent</strong></td><td data-label="Key"><code>isUrgent</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">toggle_on</span>Yes / No</span></td><td data-label="Required"><label class="switch"><input type="checkbox"></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox" checked></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+          <tr><td class="hide-sm"><span class="ms drag">drag_indicator</span></td><td class="primary" data-label="Field label"><strong>Case documents</strong></td><td data-label="Key"><code>documents</code></td><td data-label="Type"><span class="type-pill"><span class="ms sm" style="color:var(--text-2)">attach_file</span>File</span></td><td data-label="Required"><label class="switch"><input type="checkbox"></label></td><td data-label="Use in conditions"><label class="switch"><input type="checkbox"></label></td><td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit"><span class="ms">edit</span></button><button class="icon-btn delete" data-remove-row title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+        </tbody>
+      </table></div>
+      <div class="card-foot"><span>Unsaved changes are kept as a draft until you publish.</span><div style="display:flex;gap:8px"><button class="btn btn-ghost">Discard</button><button class="btn btn-primary" data-toast="Entity saved"><span class="ms">save</span>Save changes</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- New entity -->
+<div class="overlay" id="entityModal" role="dialog" aria-modal="true" aria-labelledby="emT">
+  <div class="modal">
+    <div class="modal-head"><div><h2 id="emT">New entity</h2><p>Add fields after the entity is created.</p></div><button class="icon-btn" data-close aria-label="Close"><span class="ms">close</span></button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field"><label>Entity name<span class="req">*</span></label><input type="text" value="Court hearing"></div>
+        <div class="field"><label>Key<span class="req">*</span></label><input type="text" class="mono" value="courtHearing"></div>
+        <div class="field"><label>Module<span class="req">*</span></label><select><option>Cases</option><option>Policies</option></select></div>
+        <div class="field"><label>Primary display field</label><select><option>hearingNumber</option></select><span class="hint">Shown in task lists and timelines.</span></div>
+        <div class="field span-2"><label>Description</label><textarea placeholder="What this record represents"></textarea></div>
+      </div>
+      <div class="section-title">Field types available</div>
+      <div class="chips">
+        <span class="chip"><span class="ms sm">tag</span>Text</span><span class="chip"><span class="ms sm">123</span>Number</span><span class="chip"><span class="ms sm">payments</span>Decimal</span>
+        <span class="chip"><span class="ms sm">calendar_today</span>Date</span><span class="chip"><span class="ms sm">toggle_on</span>Yes / No</span><span class="chip"><span class="ms sm">arrow_drop_down_circle</span>Dropdown</span>
+        <span class="chip"><span class="ms sm">person</span>User</span><span class="chip"><span class="ms sm">admin_panel_settings</span>Role</span><span class="chip"><span class="ms sm">attach_file</span>File</span>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" data-toast="Entity created"><span class="ms">add</span>Create entity</button></div>
+  </div>
+</div>
+
+<!-- JSON schema -->
+<div class="overlay" id="schemaModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head"><div><h2>Case · JSON schema</h2><p>Share this with the team integrating your app.</p></div><button class="icon-btn" data-close aria-label="Close"><span class="ms">close</span></button></div>
+    <div class="modal-body"><div class="code-block">{
+  <span class="k">"entity"</span>: <span class="s">"case"</span>, <span class="k">"version"</span>: <span class="m">3</span>,
+  <span class="k">"fields"</span>: [
+    { <span class="k">"key"</span>: <span class="s">"caseNumber"</span>,  <span class="k">"type"</span>: <span class="s">"text"</span>,     <span class="k">"required"</span>: <span class="m">true</span> },
+    { <span class="k">"key"</span>: <span class="s">"caseType"</span>,    <span class="k">"type"</span>: <span class="s">"dropdown"</span>, <span class="k">"required"</span>: <span class="m">true</span>, <span class="k">"conditional"</span>: <span class="m">true</span> },
+    { <span class="k">"key"</span>: <span class="s">"claimAmount"</span>, <span class="k">"type"</span>: <span class="s">"decimal"</span>,  <span class="k">"conditional"</span>: <span class="m">true</span> }
+  ]
+}</div></div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close>Close</button><button class="btn btn-secondary" data-toast="Schema copied"><span class="ms">content_copy</span>Copy</button></div>
+  </div>
+</div>
+
+<button class="fab" aria-label="New entity" data-open="entityModal"><span class="ms">add</span></button>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

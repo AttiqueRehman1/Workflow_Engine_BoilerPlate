@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Api</RootNamespace>
+    <UserSecretsId>wfe-api-3f9c2b7e-6a41-4d0b-9a55-1c2e8f7d4b10</UserSecretsId>
+    <!-- Build-time OpenAPI documents feed the generated Wfe.Client. -->
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)\..\..\Clients\Wfe.Client\OpenApi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name wfe --openapi-version OpenApi3_0</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Wfe.Application\Wfe.Application.csproj" />
+    <ProjectReference Include="..\..\Core\Wfe.Contracts\Wfe.Contracts.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Wfe.Infrastructure\Wfe.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Wfe.Api.IntegrationTests" />
+  </ItemGroup>
+</Project>

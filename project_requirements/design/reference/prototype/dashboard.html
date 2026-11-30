@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · FlowEngine</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="dashboard.html">
+<div data-shell>
+  <div class="page-head">
+    <div>
+      <div class="crumbs"><span class="ms">home</span><span>Dashboard</span></div>
+      <h1>Good morning, Zaeem</h1>
+      <p>Here's what's happening in your workspace today.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary"><span class="ms">calendar_month</span>Last 30 days</button>
+      <a class="btn btn-primary hide-sm" href="#"><span class="ms">add</span>New workflow</a>
+    </div>
+  </div>
+
+  <section class="card setup">
+    <div>
+      <h2>Set up your workspace</h2>
+      <p style="color:var(--text-2);margin-top:4px">Finish these steps to run your first workflow.</p>
+      <div class="progress"><i></i></div>
+      <p class="muted" style="margin-top:6px">2 of 5 completed</p>
+    </div>
+    <div class="steps-row">
+      <a class="setup-step done" href="modules.html"><span class="ms fill">check_circle</span><strong>Create a module</strong><small>Cases module added</small></a>
+      <a class="setup-step done" href="triggers.html"><span class="ms fill">check_circle</span><strong>Add a trigger</strong><small>Case filed</small></a>
+      <a class="setup-step current" href="entities.html"><span class="ms">database</span><strong>Define an entity</strong><small>Fields the workflow uses</small></a>
+      <div class="setup-step todo"><span class="ms">account_tree</span><strong>Design a workflow</strong><small>Steps, roles, rules</small></div>
+      <div class="setup-step todo"><span class="ms">key</span><strong>Generate API key</strong><small>Connect your app</small></div>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="card kpi"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">account_tree</span></div><div><div class="lbl">Active workflows</div><div class="val">12</div><div class="trend up">+2 this month</div></div></div>
+    <div class="card kpi"><div class="ic" style="background:var(--info-soft);color:var(--info)"><span class="ms">play_circle</span></div><div><div class="lbl">Running instances</div><div class="val">348</div><div class="trend up">+8.4% vs last month</div></div></div>
+    <div class="card kpi"><div class="ic" style="background:var(--warning-soft);color:var(--warning)"><span class="ms">pending_actions</span></div><div><div class="lbl">Pending tasks</div><div class="val">57</div><div class="trend muted">12 assigned to you</div></div></div>
+    <div class="card kpi"><div class="ic" style="background:var(--danger-soft);color:var(--danger)"><span class="ms">timer_off</span></div><div><div class="lbl">SLA breaches</div><div class="val" style="color:var(--danger-text)">4</div><div class="trend down">+1 since yesterday</div></div></div>
+  </section>
+
+  <section class="dash-grid">
+    <div class="card">
+      <div class="card-head"><div><h3>Recent instances</h3><p>Latest items moving through your workflows</p></div><a href="#" class="btn btn-ghost btn-sm">View all<span class="ms">chevron_right</span></a></div>
+      <div class="table-wrap"><table class="dt stack">
+        <thead><tr><th>Reference</th><th>Workflow</th><th>Current step</th><th>Assignee</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td class="primary" data-label="Reference"><strong>CS-1042</strong><br><small class="muted">Filed 2 days ago</small></td><td data-label="Workflow">Case intake</td><td data-label="Current step">Lawyer review</td><td data-label="Assignee">Sara Al-Mutairi</td><td data-label="Status"><span class="badge b-warning">At risk</span></td><td class="actions-cell"><div class="actions"><button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button></div></td></tr>
+          <tr><td class="primary" data-label="Reference"><strong>EN-0381</strong><br><small class="muted">Filed today</small></td><td data-label="Workflow">Motor endorsement</td><td data-label="Current step">Approver review</td><td data-label="Assignee">Underwriting team</td><td data-label="Status"><span class="badge b-info">In progress</span></td><td class="actions-cell"><div class="actions"><button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button></div></td></tr>
+          <tr><td class="primary" data-label="Reference"><strong>CS-1039</strong><br><small class="muted">Filed 6 days ago</small></td><td data-label="Workflow">Case intake</td><td data-label="Current step">Sent to court</td><td data-label="Assignee">—</td><td data-label="Status"><span class="badge b-success">Completed</span></td><td class="actions-cell"><div class="actions"><button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button></div></td></tr>
+          <tr><td class="primary" data-label="Reference"><strong>CS-1037</strong><br><small class="muted">Filed 8 days ago</small></td><td data-label="Workflow">Case intake</td><td data-label="Current step">Head of sector</td><td data-label="Assignee">Khalid Al-Sabah</td><td data-label="Status"><span class="badge b-danger">SLA breached</span></td><td class="actions-cell"><div class="actions"><button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button></div></td></tr>
+          <tr><td class="primary" data-label="Reference"><strong>EN-0377</strong><br><small class="muted">Filed 3 days ago</small></td><td data-label="Workflow">Motor endorsement</td><td data-label="Current step">Customer review</td><td data-label="Assignee">Customer</td><td data-label="Status"><span class="badge b-neutral">Waiting</span></td><td class="actions-cell"><div class="actions"><button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button></div></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:var(--s5)">
+      <div class="card">
+        <div class="card-head"><div><h3>Pending by role</h3><p>Open tasks per role</p></div></div>
+        <div class="card-body hbar">
+          <div class="hbar-row"><span>Lawyer</span><span class="track"><i style="width:82%"></i></span><b>23</b></div>
+          <div class="hbar-row"><span>Head of sector</span><span class="track"><i style="width:50%"></i></span><b>14</b></div>
+          <div class="hbar-row"><span>Approver</span><span class="track"><i style="width:39%"></i></span><b>11</b></div>
+          <div class="hbar-row"><span>Customer</span><span class="track"><i style="width:21%"></i></span><b>6</b></div>
+          <div class="hbar-row"><span>Finance</span><span class="track"><i style="width:11%"></i></span><b>3</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Quick actions</h3></div>
+        <div class="card-body quick">
+          <a href="modules.html"><span class="ms">widgets</span>New module</a>
+          <a href="triggers.html"><span class="ms">bolt</span>New trigger</a>
+          <a href="entities.html"><span class="ms">database</span>New entity</a>
+          <a href="#"><span class="ms">person_add</span>Invite user</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<button class="fab" aria-label="New workflow"><span class="ms">add</span></button>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

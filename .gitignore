@@ -1,0 +1,33 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+*.userprefs
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Tests and coverage
+TestResults/
+coverage*.xml
+*.coverage
+*.received.*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

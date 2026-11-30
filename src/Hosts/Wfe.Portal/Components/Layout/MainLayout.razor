@@ -1,0 +1,16 @@
+@* Company portal shell. Menu items appear as their features are built and are hidden
+   (not disabled) for users whose role cannot use them (design doc 10). *@
+@inherits LayoutComponentBase
+@inject IStringLocalizer<PortalResource> P
+
+<AppShell Tagline="@P["Portal_Tagline"]">
+    <Navigation Context="expanded">
+        <RadzenPanelMenu class="wfe-nav" ShowArrow="false"
+                         DisplayStyle="@(expanded ? MenuItemDisplayStyle.IconAndText : MenuItemDisplayStyle.Icon)">
+            <RadzenPanelMenuItem Text="@P["Nav_Dashboard"]" Icon="space_dashboard" Path="/" title="@P["Nav_Dashboard"]" />
+        </RadzenPanelMenu>
+    </Navigation>
+    <ChildContent>
+        @Body
+    </ChildContent>
+</AppShell>

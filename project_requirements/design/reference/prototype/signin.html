@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · FlowEngine</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="auth">
+  <section class="auth-art" aria-hidden="true">
+    <div class="brand"><div class="logo"><span class="ms">account_tree</span></div><div class="brand-name">FlowEngine<small>Workflow platform</small></div></div>
+    <div>
+      <h2>Design and run any business workflow, without code</h2>
+      <p class="lead">Configure modules, triggers and approval steps once. Connect any application through APIs or embed it in an iframe.</p>
+      <div class="flow">
+        <div class="flow-node"><span class="ms" style="background:rgba(143,176,255,.18);color:#8FB0FF">description</span><div><strong>Case filed</strong><small>Trigger · API</small></div></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="ms" style="background:rgba(247,196,123,.18);color:#F7C47B">supervisor_account</span><div><strong>Head of sector</strong><small>Assigns lawyer · SLA 1 day</small></div></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="ms" style="background:rgba(155,227,180,.18);color:#9BE3B4">task_alt</span><div><strong>Lawyer approves</strong><small>Added to to-do list</small></div></div>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 FlowEngine</span><span>Privacy</span><span>Terms</span></div>
+  </section>
+
+  <section class="auth-form">
+    <div class="auth-top">
+      <div class="brand only-mobile" style="padding:0;border:0;height:auto"><div class="logo"><span class="ms">account_tree</span></div><div class="brand-name" style="color:var(--text)">FlowEngine</div></div>
+      <span class="only-desktop"></span>
+      <div class="lang"><button class="on" data-dir="ltr">EN</button><button data-dir="rtl">عربي</button></div>
+    </div>
+
+    <form class="auth-box" onsubmit="event.preventDefault();location.href='dashboard.html'">
+      <div>
+        <h1>Sign in</h1>
+      </div>
+      <p>Welcome back. Sign in to your company workspace.</p>
+
+      <div class="field">
+        <label for="code">Company code<span class="req">*</span></label>
+        <div class="input-prefix"><span>flowengine.app/</span><input id="code" type="text" value="mofa" required></div>
+      </div>
+      <div class="field">
+        <label for="em">Work email<span class="req">*</span></label>
+        <div class="input-icon"><span class="ms">mail</span><input id="em" type="email" placeholder="name@company.com" required></div>
+      </div>
+      <div class="field">
+        <div class="row-between"><label for="pw">Password<span class="req">*</span></label><a href="#" style="font-size:13px">Forgot password?</a></div>
+        <div class="input-icon"><span class="ms">lock</span><input id="pw" type="password" placeholder="Enter your password" required>
+          <button type="button" class="icon-btn trail" aria-label="Show password" onclick="const p=document.getElementById('pw');p.type=p.type==='password'?'text':'password'"><span class="ms sm">visibility</span></button></div>
+      </div>
+      <label class="check"><input type="checkbox" checked> Keep me signed in on this device</label>
+      <button class="btn btn-primary btn-block" type="submit"><span class="ms">login</span>Sign in</button>
+      <div class="divider">or</div>
+      <button class="btn btn-secondary btn-block" type="button">
+        <span class="ms-logo"><i style="background:#F25022"></i><i style="background:#7FBA00"></i><i style="background:#00A4EF"></i><i style="background:#FFB900"></i></span>
+        Sign in with Microsoft
+      </button>
+      <p class="center" style="margin-top:8px">New to FlowEngine? <a href="register.html">Register your company</a></p>
+    </form>
+  </section>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

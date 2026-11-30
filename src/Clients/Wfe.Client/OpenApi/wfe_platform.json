@@ -1,0 +1,9 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Wfe platform API",
+    "description": "Headless Workflow Engine, /api/v1/platform surface.",
+    "version": "v1"
+  },
+  "paths": { }
+}

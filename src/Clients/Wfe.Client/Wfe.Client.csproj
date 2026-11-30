@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Client</RootNamespace>
+    <Description>Typed client for the Headless Workflow Engine API, generated from its OpenAPI documents.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Wfe.Contracts\Wfe.Contracts.csproj" />
+    <!-- Build order only: Wfe.Api writes OpenApi/*.json during its build. No assembly reference. -->
+    <ProjectReference Include="..\..\Hosts\Wfe.Api\Wfe.Api.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="NSwag.ApiDescription.Client">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      OpenApi/*.json is written by the Wfe.Api build. Generated code lands in obj/ and is
+      never edited; extend it with partial classes under Extensions/.
+      Runtime and platform documents are added here when those surfaces get endpoints.
+      Code is regenerated only when the JSON changes: after changing Options, delete
+      obj/wfe_*Client.cs. The API sends enums as strings, hence JsonStringEnumConverter.
+    -->
+    <OpenApiReference Include="OpenApi\wfe_manage.json" CodeGenerator="NSwagCSharp" Namespace="Wfe.Client.Manage" ClassName="{controller}Client">
+      <Options>/OperationGenerationMode:MultipleClientsFromOperationId /GenerateClientInterfaces:true /UseBaseUrl:false /JsonLibrary:SystemTextJson /JsonConverters:System.Text.Json.Serialization.JsonStringEnumConverter /GenerateNullableReferenceTypes:true /GenerateOptionalPropertiesAsNullable:true /ExceptionClass:WfeApiException /ClassStyle:Record /ArrayType:System.Collections.Generic.IReadOnlyList /ArrayInstanceType:System.Collections.Generic.List /DateTimeType:System.DateTimeOffset</Options>
+    </OpenApiReference>
+  </ItemGroup>
+</Project>

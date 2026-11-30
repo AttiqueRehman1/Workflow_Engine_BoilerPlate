@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Portal</RootNamespace>
+    <UserSecretsId>wfe-portal-8b1d5e2a-0c7f-4a93-b6e4-5d2f9a1c3e77</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Clients\Wfe.UI.Components\Wfe.UI.Components.csproj" />
+    <ProjectReference Include="..\..\Clients\Wfe.Client\Wfe.Client.csproj" />
+    <ProjectReference Include="..\..\Core\Wfe.Contracts\Wfe.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Api.IntegrationTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="bunit" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Respawn" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Api\Wfe.Api.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Portal\Wfe.Portal.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Admin\Wfe.Admin.csproj" />
+  </ItemGroup>
+</Project>

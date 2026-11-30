@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Worker</RootNamespace>
+    <UserSecretsId>wfe-worker-5a2c8e1f-9d4b-4c63-a7f0-3b8e6d2c1f95</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Wfe.Application\Wfe.Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Wfe.Infrastructure\Wfe.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

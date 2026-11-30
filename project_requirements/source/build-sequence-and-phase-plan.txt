@@ -1,0 +1,786 @@
+Headless Workflow Engine – Build Sequence 
+and Phase Plan
+Nov 24, 2026  ·  @Zaeem
+Thirty-six features, listed in the order we build them across six phases: part 1 gives the
+order, part 2 explains each feature, part 3 gives the work plan for each one.
+1. Build Order at a Glance
+Build the features in this order. A feature starts only when the ones it needs are done.
+"Earlier ID" points to the F-number in the Feature Requirements document.
+# Feature Phase Needs Earlier ID
+1 Project foundation 1 None F18, F20, F22
+2 Company registration 1 1 F23
+3 Login and sessions 1 2 F24
+4 Portal users, roles and invitations 1 3 F21
+5 API clients 1 4 F21
+6 Entity types 1 4 F2
+7 Modules, sub-modules and triggers 1 6 F1
+8 Org units, roles, groups and users 2 5 F3
+9 Rules and conditions 2 6 F5
+10 Workflow designer core 2 7, 9 F4, F6
+11 Outcomes and routing 2 10 F7
+12 Assignment rules 2 8, 10 F8
+13 Publish validation and lifecycle 2 11, 12 F15
+14 Workflow selection 2 13 F16
+15 Start and run instances 3 14 F17
+16 Runtime assignment 3 15 F8
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 1 of 18
+
+=====PAGE=====
+Phase names: 1 Foundation and onboarding, 2 People and designer, 3 Runtime core, 4
+Integration and time, 5 Control and SLA, 6 Advanced.
+# Feature Phase Needs Earlier ID
+17 Task inbox and actions 3 16 F9
+18 Task forms 3 17 F26
+19 History and timeline 3 15 F18
+20 Instance control 3 15 F17
+21 Basic dashboard 3 17, 19 F19
+22 Connectors and system actions 4 15 F13
+23 Events, notifications and outbox 4 17 F14
+24 Wait, timers and external events 4 15 F11
+25 Embeddable widgets 4 17, 19, 21, 23 F25
+26 Business calendars and SLA 5 17, 23, 24 F10
+27 Delegation 5 17 F9
+28 Failure recovery 5 22 F17
+29 Advanced assignment 5 22 F8
+30 Parallel approvals 6 15 F12
+31 Sub-workflows 6 30 F12
+32 Reports 6 26 F19
+33 Version compare, rollback, import and export 6 13 F15
+34 Workflow templates 6 13 F27
+35 Move-to-node repair tool 6 19, 28 F17
+36 Single sign-on and two-factor 6 3 F24
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 2 of 18
+
+=====PAGE=====
+2. What Each Feature Is and How It Works
+Every feature has the same three lines: why it is needed, how it works, and the main tables
+it uses. Full column lists are in the Feature Requirements document.
+Phase 1: Foundation and Onboarding
+1. Project foundation
+Why: every later feature needs company separation, an audit trail, and screens that work
+in Arabic and inside another application's iframe.
+How it works: every table carries a company id and every query filters on it. Configuration
+changes are written to an audit log. The portal shell supports English, Arabic and right-to-
+left layout. It signs in with tokens and can be framed by allowed origins. All API errors use
+one format, and an OpenAPI file is published.
+Main tables: AuditLog .
+2. Company registration
+Why: nothing can be configured until a company exists.
+How it works: a public page collects company name, country, time zone, language, admin
+name, email, password and acceptance of terms. The engine creates the company as
+Pending and its first user as Company Admin. A verification email link makes the company
+Active. A checklist then guides the admin through the first setup steps.
+Main tables: Tenants , EmailVerifications .
+3. Login and sessions
+Why: the portal holds workflow designs and business data, and it must also work inside
+iframes where third-party cookies are blocked.
+How it works: email and password return an access token and a refresh token, both sent
+in headers. An account locks after repeated failures. Password reset uses a one-time
+email link. Users can see and end their sessions.
+Main tables: PortalUsers , RefreshTokens , PasswordResets .
+4. Portal users, roles and invitations
+Why: several people in one company configure the engine and they need different rights.
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 3 of 18
+
+=====PAGE=====
+How it works: the admin invites a person by email and picks a portal role: Company Admin,
+Designer, Reviewer, Operator or Viewer. The person sets a password from the link. Admins
+can disable users. Every screen and endpoint checks the role.
+Main tables: PortalUserRoles , UserInvitations , DesignerRoles .
+5. API clients
+Why: host applications must call the engine safely.
+How it works: the admin creates a client, sees the key once, picks scopes (for example
+instances:start , tasks:complete ), and can add an IP allow-list and an expiry date. Only
+the key's hash is stored.
+Main tables: ApiClients .
+6. Entity types
+Why: rules, forms and assignment need to know the fields of the business record, such as
+an endorsement.
+How it works: the admin or the host registers an entity (for example Endorsement) with
+fields: key, label, type, required, allowed values. Changes create a new version. A field
+used by a published workflow cannot be removed.
+Main tables: EntityTypes , EntityFields .
+7. Modules, sub-modules and triggers
+Why: they tell the engine where workflows apply and which event starts one.
+How it works: the admin builds a tree, for example Policy Management, then
+Endorsement, then the trigger EndorsementSubmitted . Each trigger is tied to one entity
+type and marked mandatory or optional.
+Main tables: Modules , SubModules , Triggers .
+Phase 2: People and Designer
+8. Org units, roles, groups and users
+Why: tasks go to a role inside a branch or sector, such as the Approver of Branch B1, not to
+a named person.
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 4 of 18
+
+=====PAGE=====
+How it works: the admin builds an org tree and defines roles and groups. Runtime users
+are synced from the host application by API or CSV upload. Each user has role
+assignments, optionally limited to an org unit and to dates.
+Main tables: OrgUnits , Roles , Groups , GroupMembers , Users , UserRoleAssignments .
+9. Rules and conditions
+Why: the path of a workflow must depend on data, for example the premium amount.
+How it works: a rule is an expression such as premiumDelta > 5000 && lob ==
+'MotorComprehensive' . It can read entity fields, instance variables and the last outcome.
+Rules can be saved by name and tried in a test panel. A rule that does not parse or uses an
+unknown field cannot be saved.
+Main tables: Rules .
+10. Workﬂow designer core
+Why: this is the main promise of the product: a company draws its own workflow without
+code.
+How it works: the admin places Start, Human task, Decision and End nodes on a canvas
+and joins them with arrows. A property panel sets each node's name and settings. The
+drawing is stored as one JSON document and saved as a Draft. Zoom, undo and copy are
+included.
+Main tables: WorkflowDefinitions , WorkflowVersions .
+11. Outcomes and routing
+Why: each human step needs buttons such as Approve, Reject and Return for correction,
+and each button needs a next step.
+How it works: a human node lists its outcomes with labels and a comment required flag.
+Each outcome leads to a node, back to the previous actor, or to an end. A Decision node
+uses rules and always has an else  path. A loop limit stops endless cycles.
+Main tables: compiled Transitions  and Outcomes , built from the JSON at publish.
+12. Assignment rules
+Why: the engine must know who receives each task.
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 5 of 18
+
+=====PAGE=====
+How it works: each human node picks a strategy: specific user, role, group, head of the
+entity's org unit, or previous actor, with a fallback. A preview shows who would receive
+the task for a sample record.
+Main tables: compiled AssignmentRules .
+13. Publish validation and lifecycle
+Why: a broken flow must never go live, and a change must never break work already
+running.
+How it works: statuses are Draft, InReview, Published, Active, Suspended and Inactive.
+Publishing checks for unreachable nodes, dead ends, a missing else , bad rules, missing
+roles and empty mandatory settings. A reviewer approves or rejects. Activating a version
+suspends the previous one, and running instances finish on the version they started with.
+A version can be cloned.
+Main tables: WorkflowVersionReviews , WorkflowVersionHistory .
+14. Workﬂow selection
+Why: one trigger may have several workflows, for example one for Motor and one for
+Marine.
+How it works: each workflow is bound to a trigger with an optional criteria rule. When the
+trigger fires, the most specific matching workflow wins. Two active workflows with
+identical criteria are blocked. If nothing matches, a mandatory trigger returns an error and
+an optional one lets the host continue.
+Main tables: WorkflowBindings .
+Phase 3: Runtime Core
+15. Start and run instances
+Why: host applications need to start a workflow for a business record and have the
+engine move it forward.
+How it works: the host calls POST /instances  with the trigger key, entity id, entity data
+and an idempotency key. The engine picks the workflow (feature 14), saves a snapshot of
+the data, and runs nodes until it reaches a human task or the end. All routing happens on
+the server. By default only one open instance exists per record and workflow.
+Main tables: WorkflowInstances .
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 6 of 18
+
+=====PAGE=====
+16. Runtime assignment
+Why: a task must reach the right people when a human step begins.
+How it works: when a human node starts, the engine applies the assignment rule from
+feature 12 and creates the list of candidates. A task for a role or group is shared until
+someone claims it. Return-to-previous-actor reads the history to find the person. A
+fallback applies when nobody matches.
+Main tables: TaskCandidates .
+17. Task inbox and actions
+Why: people need a to-do list and ways to act on work.
+How it works: users list tasks assigned to them, their roles or their groups, with filters and
+paging. They can claim, release, complete with an outcome, reassign, and add comments
+or document references. A version number on each task makes sure two users cannot
+complete the same task.
+Main tables: Tasks , TaskComments , TaskAttachments .
+18. Task forms
+Why: an approver must see the right fields and sometimes correct a value, without the
+host building a screen for every step.
+How it works: on a human node the designer picks entity fields and sets each as read-
+only, editable or required, with order, sections and an optional show-when rule. The task
+shows this form. On completion the engine checks required fields and saves edited values
+to the snapshot.
+Main tables: TaskForms .
+19. History and timeline
+Why: regulated clients need proof of who did what and when.
+How it works: every move writes a row: from node, to node, event, outcome, actor,
+comment and a data snapshot. The portal shows a timeline per instance with step
+durations. History is append-only.
+Main tables: InstanceHistory .
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 7 of 18
+
+=====PAGE=====
+20. Instance control
+Why: operators must be able to pause or stop a flow.
+How it works: operators and the host can query status, suspend, resume and cancel with
+a reason. Cancelling closes open tasks. Each action is recorded in the history.
+Main tables: uses WorkflowInstances  and Tasks .
+21. Basic dashboard
+Why: managers want to know how many items are running and where work is waiting.
+How it works: the dashboard shows instances by status per workflow and open tasks per
+user and role. Data comes from views over existing tables. Detailed reports come later
+(feature 32).
+Main tables: views vw_InstanceCounts , vw_OpenTasks .
+Phase 4: Integration and Time
+22. Connectors and system actions
+Why: a workflow must trigger real work in the host application, such as issuing a policy,
+without the engine knowing the business.
+How it works: the admin registers a connector (URL, authentication, timeout, retry rules,
+signing secret) and its actions with request and response mapping. A System action node
+calls one action. The host can reply at once or answer later by calling the engine back.
+Calls are signed, retried, and logged.
+Main tables: Connectors , ConnectorActions , ConnectorCallLog .
+23. Events, notiﬁcations and outbox
+Why: people and host applications must hear about changes, and no event may be lost.
+How it works: every state change writes an event to an outbox in the same transaction. A
+publisher delivers events to subscribed URLs with retries and a unique event id.
+Notification nodes send email or in-app messages from bilingual templates with
+placeholders.
+Main tables: NotificationTemplates , EventSubscriptions , OutboxEvents .
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 8 of 18
+
+=====PAGE=====
+24. Wait, timers and external events
+Why: a flow must pause for the customer or for a date, such as the 7-day customer review.
+How it works: a Wait node waits for a duration, a date or an external event. The host sends
+the event through POST /instances/{id}/signals . A timeout gives the node its own
+next step. All timers are stored in one table and survive restarts.
+Main tables: Timers , WaitSubscriptions .
+25. Embeddable widgets
+Why: many host applications will not build their own inbox or timeline, so they embed ours
+in an iframe.
+How it works: the company lists allowed origins. The host backend requests a short-lived
+embed token for one user and widget. The iframe loads the widget (Task Inbox, Task
+Detail, Instance Timeline, Dashboard, Designer). The widget and the host exchange
+messages with postMessage , and the company theme and language are applied.
+Main tables: EmbedSettings , EmbedTokens .
+Phase 5: Control and SLA
+26. Business calendars and SLA
+Why: late work must be noticed and acted on, and deadlines must skip weekends and
+holidays.
+How it works: the admin defines working hours per weekday and public holidays. On a
+human node the admin sets a duration (hours, days or working days) and actions: a
+reminder before breach and an escalation at breach. Action types are notify, escalate,
+reassign, apply an outcome automatically and call a connector. The clock can pause while
+the flow waits for the customer. Warnings and breaches raise events and are recorded in
+the history.
+Main tables: BusinessCalendars , WorkingHours , Holidays , SlaPolicies ,
+SlaActions .
+27. Delegation
+Why: work must continue when a person is on leave.
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 9 of 18
+
+=====PAGE=====
+How it works: a user, or an admin, hands work to another user for a date range, optionally
+for one role only. New tasks go to the delegate while the delegation is valid, and the
+history shows that it was delegated.
+Main tables: Delegations .
+28. Failure recovery
+Why: a host outage must not leave flows stuck with no way to fix them.
+How it works: when all retries of a system action fail, the instance becomes Failed. An
+operator sees it in a failure list, fixes the cause, and presses Retry failed step. Operators
+can also reassign a task to another user. All actions are audited.
+Main tables: uses WorkflowInstances  and ConnectorCallLog .
+29. Advanced assignment
+Why: large teams need work spread fairly, and some companies keep their own
+assignment logic.
+How it works: three more strategies are added. Round-robin rotates through the role's
+users. Least-loaded picks the user with the fewest open tasks. Host resolver asks the host
+application, through a connector, who should receive the task.
+Main tables: extends AssignmentRules .
+Phase 6: Advanced
+30. Parallel approvals
+Why: some processes need several reviews at once, such as surveyor and finance.
+How it works: a Parallel split starts several branches. A Parallel join waits according to a
+policy: all, any one, or N of M. A single human task can also have several assignees with an
+approval policy: any one, all, majority or quorum.
+Main tables: InstanceTokens .
+31. Sub-workﬂows
+Why: a common flow, such as a credit check, should be built once and reused.
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 10 of 18
+
+=====PAGE=====
+How it works: a Sub-workflow node starts another workflow as one step. Input values are
+mapped in and result values are mapped back. The parent waits for the child, and
+cancelling the parent cancels the child.
+Main tables: SubWorkflowLinks .
+32. Reports
+Why: managers need to see delays and bottlenecks, not only counts.
+How it works: reports cover SLA compliance, average and longest time per node, most-
+looped paths, and failures. They filter by date, workflow, module and role, export to CSV or
+Excel, and are also available by API.
+Main tables: views vw_SlaCompliance , vw_NodeDurations , vw_FailedItems .
+33. Version compare, rollback, import and export
+Why: companies need safer changes and a way to move a workflow between
+environments.
+How it works: two versions are shown side by side with their differences. An older version
+can be activated again. A workflow can be exported as JSON and imported into another
+company or environment, then checked by the same publish validation.
+Main tables: uses WorkflowVersions .
+34. Workﬂow templates
+Why: the first workflow is the hardest to design, and templates shorten onboarding.
+How it works: the platform owner publishes templates with required roles and fields. A
+company picks one, maps the placeholders to its own roles and fields, and gets a Draft to
+edit and activate. A company can also save its own workflow as a private template.
+Main tables: WorkflowTemplates .
+35. Move-to-node repair tool
+Why: support sometimes has to push a stuck instance to a specific step.
+How it works: an operator with the repair permission picks an instance and a target node
+and gives a reason. The engine moves the instance, closes the old tasks, creates the new
+ones and writes the action to the history and audit log.
+Main tables: uses WorkflowInstances  and InstanceHistory .
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 11 of 18
+
+=====PAGE=====
+36. Single sign-on and two-factor
+Why: larger companies require their own identity provider and stronger sign-in.
+How it works: the admin connects the company's identity provider so users sign in with
+company accounts. Two-factor sign-in can be required for chosen portal roles.
+Main tables: extends PortalUsers .
+3. Feature-by-Feature Work Plan
+Each row is one feature. Tasks are the work packages for the development agent, in order.
+A feature is finished when its "Done when" test passes. A phase is finished when its exit
+gate passes. Size is rough relative effort (S, M, L), to be replaced by real estimates once
+the team is known.
+Rules for every feature: filter every query by company; write configuration changes to the
+audit log; give every label in English and Arabic; make every screen work inside an iframe;
+add the endpoint to the OpenAPI file; add automated tests.
+Phase 1: Foundation and Onboarding
+Goal: a company can register, sign in and describe its product.
+# Feature Tasks Done when Size
+1 Project
+foundation
+Solution skeleton in
+Clean Architecture;
+company filter on
+every query; audit log
+writer; common error
+format; OpenAPI file;
+Arabic and right-to-left
+shell; iframe test page
+Empty portal runs in English,
+Arabic and an iframe. A test
+proves one company cannot
+read another's data.
+M
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 12 of 18
+
+=====PAGE=====
+Exit gate: a new company registers, verifies its email, signs in inside an iframe, invites a
+Designer, and creates an entity, a module, a sub-module and a trigger. A second company
+sees none of it. The audit log shows every change.
+# Feature Tasks Done when Size
+2 Company
+registration
+Registration page and
+API; field validation and
+duplicate checks;
+verification email and
+activation link;
+onboarding checklist;
+rate limit and bot
+check
+A new company becomes
+Active through the email link. A
+duplicate email is rejected. An
+unverified company cannot
+sign in.
+M
+3 Login and
+sessions
+Sign-in API and page;
+token refresh; lockout;
+password reset;
+sessions list
+The admin signs in inside the
+iframe. Lockout and reset
+work.
+M
+4 Portal users, roles
+and invitations
+Invite by email; accept-
+invitation page; five
+roles enforced on API
+and screens; user list
+with disable
+A Viewer cannot edit. A
+disabled user cannot sign in.
+M
+5 API clients Create-client page and
+API; key shown once
+and stored as a hash;
+scope check; IP allow-
+list
+A call with a valid key works. A
+wrong scope returns 403.
+S
+6 Entity types Entity and field
+screens; field types
+and allowed values;
+versioning; protection
+of fields in use
+The Endorsement entity is
+saved. A change creates
+version 2.
+M
+7 Modules, sub-
+modules and
+triggers
+Three-level screens
+and API; trigger linked
+to an entity; mandatory
+or optional flag;
+deactivate
+Policy Management,
+Endorsement and
+EndorsementSubmitted  exist.
+M
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 13 of 18
+
+=====PAGE=====
+Phase 2: People and Designer
+Goal: a company can design, publish and activate a workflow.
+# Feature Tasks Done when Size
+8 Org units, roles,
+groups and users
+Org tree screens; role and
+group screens; user list
+with sync endpoint and
+CSV import; role
+assignments with dates
+Branch B1 with an
+Approver exists.
+Repeating a sync changes
+nothing.
+M
+9 Rules and
+conditions
+Expression parser and
+evaluator; rules page; test
+panel with sample data;
+unknown-field check
+The premium rule gives
+the right answer on
+sample data. A rule with
+an unknown field is
+rejected.
+M
+10 Workflow designer
+core
+Canvas with four node
+types; arrows; property
+panel; save and load as
+JSON; zoom, undo and
+copy
+The Endorsement flow is
+drawn, saved and reloaded
+identically.
+L
+11 Outcomes and
+routing
+Outcome editor;
+transition editor; return-
+to-previous-actor target;
+loop limit; decision with
+else
+The correction loop can be
+drawn. A Decision without
+else  is flagged.
+M
+12 Assignment rules Assignment panel per
+node; five strategies;
+fallback; preview for a
+sample record
+The preview shows the
+Approver of Branch B1.
+M
+13 Publish validation
+and lifecycle
+Validator with all checks;
+review approve and
+reject; status changes;
+activation suspends the
+previous version; clone;
+compile JSON into read
+tables
+An invalid flow is blocked
+with clear messages.
+Activating version 2
+suspends version 1.
+L
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 14 of 18
+
+=====PAGE=====
+Exit gate: an admin draws the Endorsement flow with human tasks, a decision and a
+correction loop, validates it, has it reviewed, publishes and activates it.
+Phase 3: Runtime Core
+Goal: workflows run and users work on tasks.
+# Feature Tasks Done when Size
+14 Workflow selection Binding page; criteria
+rule; most-specific
+resolver; conflict check;
+no-match behaviour
+Motor and Marine
+bindings choose correctly.
+A duplicate is rejected.
+M
+# Feature Tasks Done when Size
+15 Start and run
+instances
+Start endpoint with
+idempotency key; snapshot
+save; execution loop for
+Start, Human task, Decision
+and End; loop counting; one-
+open-instance rule
+The same key twice creates
+one instance. The flow
+stops at the first task.
+L
+16 Runtime
+assignment
+Resolver for the five
+strategies; shared tasks;
+previous-actor lookup from
+history; fallback
+A task reaches the
+Approver. A correction task
+reaches the submitter.
+M
+17 Task inbox and
+actions
+Inbox API with filters; claim
+and release; complete with
+outcome; reassign;
+comments and document
+references; version check;
+inbox screen
+Two users completing at
+once gives one success
+and one clear error.
+L
+18 Task forms Form editor in the node
+panel; form in task payload
+and screen; required-field
+check; save edited values
+The approver sees the
+chosen fields. A missing
+required field blocks
+completion.
+M
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 15 of 18
+
+=====PAGE=====
+Exit gate: the Endorsement flow runs from API start to the end in three ways: approve;
+return for correction, resubmit, approve; premium above 5,000 through the senior
+approver.
+Phase 4: Integration and Time
+Goal: the engine talks to host applications and waits for outside events.
+# Feature Tasks Done when Size
+19 History and
+timeline
+Row written on every move;
+timeline API and screen;
+data snapshot
+Every step of the three test
+runs appears with actor
+and time.
+M
+20 Instance control Status query; suspend;
+resume; cancel with reason;
+close tasks on cancel
+A cancelled instance has no
+open tasks.
+S
+21 Basic
+dashboard
+Views for counts and open
+tasks; dashboard screen
+Counts match the test
+runs.
+S
+# Feature Tasks Done when Size
+22 Connectors and
+system actions
+Connector pages; action
+and mapping editor;
+signed calls; retry with
+back-off; call log; System
+action node (sync and
+async); async completion
+endpoint
+The apply-endorsement
+action completes
+asynchronously. A failed
+call is retried.
+L
+23 Events,
+notifications and
+outbox
+Outbox row with each
+state change; publisher
+with retry; subscription
+page; templates;
+Notification node
+The host receives
+TaskCreated  once, even
+after a restart.
+L
+24 Wait, timers and
+external events
+Timer service; Wait node
+in designer and runtime;
+signal endpoint; timeout
+path
+A customer signal resumes
+the flow. Silence ends it as
+Expired (tested with a
+short timeout).
+L
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 16 of 18
+
+=====PAGE=====
+Exit gate: the full Endorsement example runs: approval, send to customer, wait, customer
+accepts, apply, end. A silent customer expires. The sample host page receives
+taskCompleted .
+Phase 5: Control and SLA
+Goal: late and failed work is handled.
+Exit gate: an approver task with a 2-working-day SLA sends a reminder 4 hours before
+the deadline and escalates at breach. A connector that failed all retries is retried by an
+operator and completes.
+# Feature Tasks Done when Size
+25 Embeddable
+widgets
+Allowed origins; embed
+token endpoint; widgets
+for inbox, task detail,
+timeline, dashboard and
+designer; postMessage
+events; theme and
+language
+The embedded inbox
+works in a sample host
+page. A non-allowed origin
+cannot frame it.
+L
+# Feature Tasks Done when Size
+26 Business
+calendars and
+SLA
+Calendar screens; SLA
+panel on the node; due-
+date calculation; reminder,
+escalate, reassign, auto-
+outcome and connector
+actions; pause rule; events
+A breach escalates to the
+Senior Approver.
+Weekends and holidays
+are skipped.
+L
+27 Delegation Delegation page and API;
+routing of new tasks to the
+delegate; history note
+A task created during
+leave goes to the delegate.
+S
+28 Failure recovery Failed state; failure list;
+retry button; operator
+reassign; audit entries
+Retry completes a failed
+instance.
+M
+29 Advanced
+assignment
+Round-robin; least-loaded;
+host resolver
+Ten tasks spread evenly
+over three users.
+M
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 17 of 18
+
+=====PAGE=====
+Phase 6: Advanced
+Goal: bigger processes and faster onboarding.
+Exit gate: a Marine endorsement created from a template runs surveyor and finance
+reviews in parallel and continues only when both approve. Two versions are compared
+side by side and an older one is re-activated.
+# Feature Tasks Done when Size
+30 Parallel approvals Split and join nodes in
+the designer; branch
+tokens; join policies;
+multi-assignee approval
+policies
+The flow continues only
+after both reviews are
+approved.
+L
+31 Sub-workflows Sub-workflow node;
+input and output
+mapping; cancel cascade
+The parent waits for the
+child's result.
+M
+32 Reports Report views; report
+screens and filters; CSV
+and Excel export; report
+API
+The SLA report matches
+the test data.
+M
+33 Version compare,
+rollback, import and
+export
+Side-by-side compare;
+rollback; JSON export
+and import with
+validation
+An older version is re-
+activated. An invalid
+import is blocked.
+M
+34 Workflow templates Template library; clone
+with role and field
+mapping; save as private
+template
+A Marine endorsement is
+created from a template.
+M
+35 Move-to-node repair
+tool
+Repair permission; move
+action with reason;
+history and audit entries
+A stuck test instance
+moves to the chosen
+node.
+S
+36 Single sign-on and
+two-factor
+Identity provider
+connection; sign-in with
+company account; two-
+factor requirement by
+role
+A user signs in with a
+company account. A role
+that requires two-factor
+is prompted.
+M
+Headless Workﬂow Engine – Build Sequence and Phase Plan
+Page 18 of 18

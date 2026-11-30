@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iframe test page</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", sans-serif; margin: 24px; background: #F5F7FB; color: #1B2333; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p { margin: 0 0 16px; color: #5B6478; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+    figure { margin: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 12px; }
+    figcaption { font-size: 13px; font-weight: 600; margin-block-end: 8px; }
+    iframe { inline-size: 100%; block-size: 520px; border: 1px solid #E3E8F0; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <!--
+    Developer test page (feature 1). Same-origin framing is always allowed ('self').
+    To test a host on another origin, serve a copy of this page from that origin, add the
+    origin to Embedding:AllowedFrameAncestors, and point the iframes at the portal's URL.
+  -->
+  <h1>Iframe test page</h1>
+  <p>Each frame loads the portal inside an iframe. All four must render.</p>
+  <div class="grid">
+    <figure><figcaption>English, full shell</figcaption><iframe src="/?culture=en" title="Portal in English"></iframe></figure>
+    <figure><figcaption>Arabic (RTL), full shell</figcaption><iframe src="/?culture=ar" title="Portal in Arabic"></iframe></figure>
+    <figure><figcaption>English, embed mode</figcaption><iframe src="/?culture=en&amp;embed=true" title="Portal embed mode in English"></iframe></figure>
+    <figure><figcaption>Arabic, embed mode</figcaption><iframe src="/?culture=ar&amp;embed=true" title="Portal embed mode in Arabic"></iframe></figure>
+  </div>
+</body>
+</html>

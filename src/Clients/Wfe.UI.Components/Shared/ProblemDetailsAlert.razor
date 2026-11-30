@@ -1,0 +1,25 @@
+@* Shows a translated message for a ProblemDetails code (design doc 07 error state). Unknown
+   codes fall back to the generic message; the server's English text is never shown. *@
+@inject IStringLocalizer<SharedResource> L
+
+@if (Problem is not null)
+{
+    <div class="wfe-alert wfe-alert-danger" role="alert" aria-live="assertive">
+        <RadzenIcon Icon="error" aria-hidden="true" />
+        <span>@Message</span>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public ApiProblem? Problem { get; set; }
+
+    private string Message
+    {
+        get
+        {
+            var text = L[$"Problem_{Problem!.Code}"];
+            return text.ResourceNotFound ? L["Problem_general.unexpected"] : text;
+        }
+    }
+}

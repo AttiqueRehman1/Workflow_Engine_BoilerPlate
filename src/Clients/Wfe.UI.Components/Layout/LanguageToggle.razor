@@ -1,0 +1,26 @@
+@* Segmented EN | عربي toggle for the anonymous screens (design doc 09, screenshots 01-05).
+   Choosing the other language reloads the page so the new culture and direction apply. *@
+@inject IStringLocalizer<SharedResource> L
+@inject NavigationManager Navigation
+
+<div class="wfe-lang-toggle" role="group" aria-label="@L["Language_Label"]">
+    <button type="button" lang="en" class="@(IsArabic ? null : "on")" aria-pressed="@(IsArabic ? "false" : "true")"
+            @onclick="() => Switch(UiCultures.English)">@L["Language_EnglishShort"]</button>
+    <button type="button" lang="ar" class="@(IsArabic ? "on" : null)" aria-pressed="@(IsArabic ? "true" : "false")"
+            @onclick="() => Switch(UiCultures.Arabic)">@L["Language_ArabicShort"]</button>
+</div>
+
+@code {
+    private static bool IsArabic => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == UiCultures.Arabic;
+
+    private void Switch(string culture)
+    {
+        if (culture == CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
+        {
+            return;
+        }
+
+        var returnUrl = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+        Navigation.NavigateTo(UiCultures.SwitchUrl(culture, returnUrl), forceLoad: true);
+    }
+}

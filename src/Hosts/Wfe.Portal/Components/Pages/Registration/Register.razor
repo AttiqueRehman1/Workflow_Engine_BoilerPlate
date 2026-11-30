@@ -1,0 +1,570 @@
+@page "/register"
+@layout AuthLayout
+@implements IAsyncDisposable
+@using System.Text.RegularExpressions
+@using Wfe.Client.Manage
+@inject IStringLocalizer<PortalResource> P
+@inject IStringLocalizer<SharedResource> L
+@inject IRegistrationClient Registration
+@inject IConfiguration Configuration
+
+@* Company registration, 4-step wizard (design doc 09, screenshots 02-05). The company is created
+   when the user accepts the terms in step 4; the emailed code (or link) then activates it. *@
+
+<PageTitle>@P["Register_Title"] · @L["App_Name"]</PageTitle>
+
+<div class="wfe-register" style="@BrandStyle">
+    <div class="wfe-register-head">
+        <h1>@P["Register_Title"]</h1>
+        <p>@P["Register_Description"]</p>
+    </div>
+
+    <WizardStepper Steps="@Steps" Current="@(_done ? Steps.Count : _step)" Label="@P["Register_Title"]" />
+
+    <div class="wfe-wizard">
+        <RadzenCard class="wfe-card wfe-wizard-card">
+            <div class="wfe-card-body wfe-wizard-step">
+                <ProblemDetailsAlert Problem="@_problem" />
+
+                @if (_done)
+                {
+                    <EmptyState Icon="check_circle" Title="@P["Done_Title"]" Body="@string.Format(CultureInfo.CurrentCulture, P["Done_Body"], _form.CompanyName, _registeredCode)" />
+                }
+                else if (_step == 0)
+                {
+                    <div class="wfe-section-head">
+                        <h2>@P["Company_Title"]</h2>
+                        <p>@P["Company_Description"]</p>
+                    </div>
+                    <div class="wfe-form-grid">
+                        <div class="wfe-field wfe-field-full">
+                            <label for="companyName">@P["Field_CompanyName"]<span class="wfe-required">*</span></label>
+                            <RadzenTextBox id="companyName" Value="@_form.CompanyName" ValueChanged="@((string v) => OnCompanyNameChanged(v))" MaxLength="200"
+                                           aria-describedby="companyName-error" />
+                            <FieldError Field="companyName" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="industry">@P["Field_Industry"]<span class="wfe-required">*</span></label>
+                            <RadzenDropDown id="industry" TValue="Industry?" @bind-Value="_form.Industry" @bind-Value:after="@(() => ClearError("industry"))" Data="@Industries" TextProperty="Label" ValueProperty="Value" />
+                            <FieldError Field="industry" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="companySize">@P["Field_CompanySize"]</label>
+                            <RadzenDropDown id="companySize" TValue="CompanySize?" @bind-Value="_form.CompanySize" Data="@Sizes" TextProperty="Label" ValueProperty="Value" AllowClear="true" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="country">@P["Field_Country"]<span class="wfe-required">*</span></label>
+                            <RadzenDropDown id="country" TValue="string" @bind-Value="_form.Country" @bind-Value:after="@(() => ClearError("country"))" Data="@_countries" TextProperty="Label" ValueProperty="Value"
+                                            AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" />
+                            <FieldError Field="country" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="timeZone">@P["Field_TimeZone"]<span class="wfe-required">*</span></label>
+                            <RadzenDropDown id="timeZone" TValue="string" @bind-Value="_form.TimeZone" @bind-Value:after="@(() => ClearError("timeZone"))" Data="@_timeZones" TextProperty="Label" ValueProperty="Value"
+                                            AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive" />
+                            <FieldError Field="timeZone" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="defaultLanguage">@P["Field_DefaultLanguage"]</label>
+                            <RadzenDropDown id="defaultLanguage" TValue="WorkspaceLanguage" @bind-Value="_form.DefaultLanguage" Data="@Languages" TextProperty="Label" ValueProperty="Value" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="companyCode">@P["Field_CompanyCode"]<span class="wfe-required">*</span></label>
+                            <div class="wfe-prefix-input" dir="ltr">
+                                <span>flowengine.app/</span>
+                                <RadzenTextBox id="companyCode" Value="@_form.CompanyCode" ValueChanged="@((string v) => OnCompanyCodeChanged(v))"
+                                               Change="@(_ => CheckCodeAsync())" MaxLength="24" aria-describedby="companyCode-hint companyCode-error" />
+                            </div>
+                            <span id="companyCode-hint" class="wfe-hint @(_codeAvailable == true ? "wfe-hint-success" : null)">
+                                @(_codeAvailable switch { true => P["Code_Available"], false => P["Code_Taken"], _ => P["Hint_CompanyCode"] })
+                            </span>
+                            <FieldError Field="companyCode" Errors="@_errors" P="@P" />
+                        </div>
+                    </div>
+                }
+                else if (_step == 1)
+                {
+                    <div class="wfe-section-head">
+                        <h2>@P["Register_StepAdmin"]</h2>
+                        <p>@P["Hint_AdminRole"]</p>
+                    </div>
+                    <div class="wfe-form-grid">
+                        <div class="wfe-field">
+                            <label for="fullName">@P["Field_FullName"]<span class="wfe-required">*</span></label>
+                            <RadzenTextBox id="fullName" @bind-Value="_form.FullName" @bind-Value:after="@(() => ClearError("adminFullName"))" MaxLength="200" autocomplete="name" aria-describedby="adminFullName-error" />
+                            <FieldError Field="adminFullName" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="jobTitle">@P["Field_JobTitle"]</label>
+                            <RadzenTextBox id="jobTitle" @bind-Value="_form.JobTitle" MaxLength="100" autocomplete="organization-title" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="email">@P["Field_WorkEmail"]<span class="wfe-required">*</span></label>
+                            <div class="wfe-input-icon">
+                                <RadzenIcon Icon="mail" aria-hidden="true" />
+                                <RadzenTextBox id="email" @bind-Value="_form.Email" @bind-Value:after="@(() => ClearError("adminEmail"))" MaxLength="256" autocomplete="email" placeholder="name@company.com" dir="ltr"
+                                               aria-describedby="adminEmail-error" />
+                            </div>
+                            <FieldError Field="adminEmail" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="mobile">@P["Field_Mobile"]</label>
+                            <div class="wfe-input-icon">
+                                <RadzenIcon Icon="call" aria-hidden="true" />
+                                <RadzenTextBox id="mobile" @bind-Value="_form.Mobile" MaxLength="32" autocomplete="tel" placeholder="@P["Placeholder_Mobile"]" dir="ltr" />
+                            </div>
+                        </div>
+                        <div class="wfe-field">
+                            <label for="password">@P["Field_Password"]<span class="wfe-required">*</span></label>
+                            <RadzenPassword id="password" Value="@_form.Password" ValueChanged="@((string v) => { _form.Password = v; ClearError("password"); })" Immediate="true" autocomplete="new-password"
+                                            aria-describedby="password-error" />
+                            <PasswordStrength Password="@_form.Password" />
+                            <FieldError Field="password" Errors="@_errors" P="@P" />
+                        </div>
+                        <div class="wfe-field">
+                            <label for="confirmPassword">@P["Field_ConfirmPassword"]<span class="wfe-required">*</span></label>
+                            <RadzenPassword id="confirmPassword" @bind-Value="_form.ConfirmPassword" @bind-Value:after="@(() => ClearError("confirmPassword"))" autocomplete="new-password" aria-describedby="confirmPassword-error" />
+                            <FieldError Field="confirmPassword" Errors="@_errors" P="@P" />
+                        </div>
+                    </div>
+                }
+                else if (_step == 2)
+                {
+                    <div class="wfe-section-head">
+                        <h2>@P["Workspace_Title"]</h2>
+                        <p>@P["Workspace_Description"]</p>
+                    </div>
+                    <div class="wfe-form-grid">
+                        <div class="wfe-field wfe-field-full">
+                            <label for="brandColor">@P["Field_BrandColor"]</label>
+                            <div class="wfe-swatches" role="group" aria-label="@P["Field_BrandColor"]">
+                                @foreach (var preset in RegistrationOptions.BrandPresets)
+                                {
+                                    <button type="button" class="wfe-swatch" style="background: @preset" title="@preset" aria-label="@preset"
+                                            aria-pressed="@(string.Equals(_form.BrandColor, preset, StringComparison.OrdinalIgnoreCase) ? "true" : "false")"
+                                            @onclick="@(() => { _form.BrandColor = preset; ClearError("brandColor"); })"></button>
+                                }
+                                <RadzenTextBox id="brandColor" @bind-Value="_form.BrandColor" @bind-Value:after="@(() => ClearError("brandColor"))" MaxLength="7" class="wfe-hex-input" dir="ltr" aria-describedby="brandColor-hint brandColor-error" />
+                            </div>
+                            <span id="brandColor-hint" class="wfe-hint">@P["Hint_BrandColor"]</span>
+                            <FieldError Field="brandColor" Errors="@_errors" P="@P" />
+                        </div>
+                    </div>
+                    <div class="wfe-notice wfe-notice-info"><RadzenIcon Icon="info" aria-hidden="true" /><span>@P["Workspace_LogoLater"]</span></div>
+                }
+                else
+                {
+                    <div class="wfe-section-head">
+                        <h2>@P["Verify_Title"]</h2>
+                        <p>@Format(P[_registeredCode is null ? "Verify_BeforeSend" : "Verify_Sent"], Strong(_form.Email.Trim()))</p>
+                    </div>
+
+                    @if (_registeredCode is not null)
+                    {
+                        <div class="wfe-field">
+                            <label for="code">@P["Field_Code"]</label>
+                            <div dir="ltr" class="wfe-code">
+                                <RadzenSecurityCode id="code" @bind-Value="_code" @bind-Value:after="@(() => ClearError("code"))" Count="6" Type="SecurityCodeType.Numeric" aria-describedby="code-hint code-error" />
+                            </div>
+                            <span id="code-hint" class="wfe-hint">
+                                @P["Verify_DidntGetIt"]
+                                <button type="button" class="wfe-link-button" disabled="@(_resendSeconds > 0 || _busy)" @onclick="ResendAsync">@P["Verify_Resend"]</button>
+                                @if (_resendSeconds > 0)
+                                {
+                                    @(" " + string.Format(CultureInfo.CurrentCulture, P["Verify_ResendIn"], ResendClock))
+                                }
+                            </span>
+                            <FieldError Field="code" Errors="@_errors" P="@P" />
+                        </div>
+                    }
+
+                    <div class="wfe-notice wfe-notice-info">
+                        <RadzenIcon Icon="info" aria-hidden="true" />
+                        <span>@Format(P["Verify_SandboxNotice"], Strong(P["Verify_Sandbox"]))</span>
+                    </div>
+                    <div class="wfe-check">
+                        @* RadzenCheckBox renders a div with role="checkbox", which <label for> cannot activate,
+                           so the label toggles it itself and names it through aria-labelledby. *@
+                        <RadzenCheckBox id="acceptTerms" TValue="bool" @bind-Value="_form.AcceptTerms" @bind-Value:after="@(() => ClearError("acceptTerms"))" Disabled="@(_registeredCode is not null)"
+                                        aria-labelledby="acceptTerms-label" aria-describedby="acceptTerms-error" />
+                        <label id="acceptTerms-label" @onclick="ToggleTerms">@Format(P["Verify_Terms"], LegalLink("Legal:TermsUrl", P["Verify_TermsOfService"]), LegalLink("Legal:PrivacyUrl", P["Verify_PrivacyPolicy"]))<span class="wfe-required">*</span></label>
+                    </div>
+                    <FieldError Field="acceptTerms" Errors="@_errors" P="@P" />
+                }
+            </div>
+
+            @if (!_done)
+            {
+                <div class="wfe-card-foot wfe-wizard-footer">
+                    @* Back never validates (doc 09). It is disabled on the first step, and once the company
+                       exists, because earlier answers can no longer change. *@
+                    <RadzenButton Text="@P["Button_Back"]" Icon="arrow_back" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" class="wfe-btn-back"
+                                  Click="Back" Disabled="@(_busy || _step == 0 || _registeredCode is not null)" />
+
+                    @if (_step < 3)
+                    {
+                        <RadzenButton ButtonStyle="ButtonStyle.Primary" class="wfe-btn-continue" Click="Continue" Disabled="@_busy">
+                            <span>@P["Button_Continue"]</span>
+                            <RadzenIcon Icon="arrow_forward" class="wfe-flip-rtl" aria-hidden="true" />
+                        </RadzenButton>
+                    }
+                    else if (_registeredCode is not null)
+                    {
+                        <RadzenButton ButtonStyle="ButtonStyle.Primary" class="wfe-btn-continue" Click="VerifyAsync" Disabled="@_busy">
+                            <span>@P["Button_Continue"]</span>
+                            <RadzenIcon Icon="arrow_forward" class="wfe-flip-rtl" aria-hidden="true" />
+                        </RadzenButton>
+                    }
+                    else
+                    {
+                        <RadzenButton Text="@P["Button_CreateWorkspace"]" Icon="rocket_launch" ButtonStyle="ButtonStyle.Primary" Click="RegisterAsync" IsBusy="@_busy" />
+                    }
+                </div>
+            }
+        </RadzenCard>
+
+        <RadzenCard class="wfe-card wfe-summary-card" aria-label="@P["Summary_Title"]">
+            <div class="wfe-card-head">
+                <h3>@P["Summary_Title"]</h3>
+                <RadzenIcon Icon="fact_check" aria-hidden="true" />
+            </div>
+            <div class="wfe-card-body">
+                <dl class="wfe-summary">
+                    <div><dt>@P["Summary_Company"]</dt><dd>@Value(_form.CompanyName)</dd></div>
+                    <div><dt>@P["Field_Industry"]</dt><dd>@Value(_form.Industry is { } industry ? P[$"Industry_{industry}"].Value : null)</dd></div>
+                    <div><dt>@P["Summary_WorkspaceUrl"]</dt><dd><span dir="ltr">@Value(_form.CompanyCode)</span></dd></div>
+                    <div><dt>@P["Field_Country"]</dt><dd>@Value(_countries.FirstOrDefault(c => c.Value == _form.Country)?.Label)</dd></div>
+                    <div><dt>@P["Summary_Admin"]</dt><dd>@Value(_form.FullName)</dd></div>
+                    <div><dt>@P["Summary_AdminEmail"]</dt><dd><span dir="ltr">@Value(_form.Email)</span></dd></div>
+                </dl>
+            </div>
+        </RadzenCard>
+    </div>
+</div>
+
+@code {
+    private readonly RegistrationForm _form = new();
+    private IReadOnlyList<Choice> _countries = [];
+    private IReadOnlyList<Choice> _timeZones = [];
+    private Dictionary<string, string> _errors = new(StringComparer.Ordinal);
+    private ApiProblem? _problem;
+    private int _step;
+    private bool _busy;
+    private bool _done;
+    private bool? _codeAvailable;
+    private string? _registeredCode;
+    private string? _code;
+    private int _resendSeconds;
+    private CancellationTokenSource? _countdown;
+
+    private IReadOnlyList<WizardStep> Steps =>
+    [
+        new(P["Register_StepCompany"].Value, P["Register_StepCompanyHint"].Value),
+        new(P["Register_StepAdmin"].Value, P["Register_StepAdminHint"].Value),
+        new(P["Register_StepWorkspace"].Value, P["Register_StepWorkspaceHint"].Value),
+        new(P["Register_StepVerify"].Value, P["Register_StepVerifyHint"].Value),
+    ];
+
+    private IEnumerable<object> Industries => Enum.GetValues<Industry>().Select(i => new { Value = (Industry?)i, Label = P[$"Industry_{i}"].Value });
+
+    private IEnumerable<object> Sizes => Enum.GetValues<CompanySize>().Select(s => new { Value = (CompanySize?)s, Label = P[$"Size_{s}"].Value });
+
+    private IEnumerable<object> Languages => Enum.GetValues<WorkspaceLanguage>().Select(l => new { Value = l, Label = P[$"Language_{l}"].Value });
+
+    /// <summary>Only a validated #RRGGBB value is ever written into CSS (design doc 14 rule 3).</summary>
+    private string SafeBrand => RegistrationForm.IsHexColor(_form.BrandColor) ? _form.BrandColor : RegistrationOptions.BrandPresets[0];
+
+    /// <summary>Live preview of the chosen brand colour (doc 09 step 3). Status colours never change.</summary>
+    private string BrandStyle =>
+        $"--brand: {SafeBrand}; --brand-hover: color-mix(in srgb, {SafeBrand} 82%, black); " +
+        $"--brand-soft: color-mix(in srgb, {SafeBrand} 10%, white); --brand-text: color-mix(in srgb, {SafeBrand} 75%, black); " +
+        $"--rz-primary: {SafeBrand};";
+
+    private string ResendClock => $"{_resendSeconds / 60}:{_resendSeconds % 60:00}";
+
+    private static string EmailLanguage => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ar" : "en";
+
+    protected override void OnInitialized()
+    {
+        _countries = RegistrationOptions.Countries();
+        _timeZones = RegistrationOptions.TimeZones();
+    }
+
+    private void OnCompanyNameChanged(string value)
+    {
+        _form.CompanyName = value;
+        ClearError("companyName");
+        if (!_form.CompanyCodeEdited)
+        {
+            _form.CompanyCode = RegistrationForm.SuggestCode(value);
+            _codeAvailable = null;
+            ClearError("companyCode");
+        }
+    }
+
+    private void OnCompanyCodeChanged(string value)
+    {
+        _form.CompanyCode = value.Trim().ToLowerInvariant();
+        _form.CompanyCodeEdited = true;
+        _codeAvailable = null;
+        ClearError("companyCode");
+    }
+
+    /// <summary>A field's error goes away as soon as the user changes it; Continue checks again.</summary>
+    private void ClearError(string field) => _errors.Remove(field);
+
+    private async Task CheckCodeAsync()
+    {
+        if (!RegistrationForm.IsCompanyCode(_form.CompanyCode))
+        {
+            _codeAvailable = null;
+            return;
+        }
+
+        try
+        {
+            _codeAvailable = (await Registration.CheckCompanyCodeAsync(_form.CompanyCode, CancellationToken.None)).Available;
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            // Availability is a hint only; the registration call checks again.
+            _codeAvailable = null;
+        }
+    }
+
+    private void Continue()
+    {
+        _problem = null;
+        _errors = _form.Validate(_step);
+        if (_step == 0 && _codeAvailable == false)
+        {
+            _errors["companyCode"] = "Code_Taken";
+        }
+
+        if (_errors.Count == 0)
+        {
+            _step++;
+        }
+    }
+
+    private void ToggleTerms()
+    {
+        if (_registeredCode is null)
+        {
+            _form.AcceptTerms = !_form.AcceptTerms;
+            ClearError("acceptTerms");
+        }
+    }
+
+    private void Back()
+    {
+        if (_step == 0 || _registeredCode is not null)
+        {
+            return;
+        }
+
+        _errors = new Dictionary<string, string>(StringComparer.Ordinal);
+        _problem = null;
+        _step--;
+    }
+
+    private async Task RegisterAsync()
+    {
+        _problem = null;
+        _errors = _form.Validate(3);
+        if (_errors.Count > 0)
+        {
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            var response = await Registration.RegisterAsync(
+                new RegisterCompanyRequest(
+                    acceptTerms: _form.AcceptTerms,
+                    adminEmail: _form.Email.Trim(),
+                    adminFullName: _form.FullName.Trim(),
+                    adminJobTitle: NullIfEmpty(_form.JobTitle),
+                    adminMobile: NullIfEmpty(_form.Mobile),
+                    botCheckToken: null,
+                    brandColor: SafeBrand,
+                    companyCode: _form.CompanyCode,
+                    companyName: _form.CompanyName.Trim(),
+                    companySize: _form.CompanySize,
+                    country: _form.Country!,
+                    defaultLanguage: _form.DefaultLanguage,
+                    emailLanguage: EmailLanguage,
+                    industry: _form.Industry!.Value,
+                    password: _form.Password,
+                    timeZone: _form.TimeZone!),
+                CancellationToken.None);
+
+            _registeredCode = response.CompanyCode;
+            StartCountdown();
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            ShowProblem(ApiProblem.From(ex));
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task VerifyAsync()
+    {
+        _problem = null;
+        _errors = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (_code is not { Length: 6 } || !_code.All(char.IsAsciiDigit))
+        {
+            _errors["code"] = "Validation_Code";
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            await Registration.VerifyEmailAsync(new VerifyEmailRequest(code: _code, companyCode: _registeredCode!, token: null), CancellationToken.None);
+            _done = true;
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            _problem = ApiProblem.From(ex);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task ResendAsync()
+    {
+        _problem = null;
+        try
+        {
+            await Registration.ResendVerificationAsync(
+                new ResendVerificationRequest(botCheckToken: null, companyCode: _registeredCode!, email: _form.Email.Trim(), emailLanguage: EmailLanguage),
+                CancellationToken.None);
+            StartCountdown();
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            _problem = ApiProblem.From(ex);
+        }
+    }
+
+    /// <summary>Server field errors go back to the step that owns the field.</summary>
+    private void ShowProblem(ApiProblem problem)
+    {
+        _problem = problem;
+        _errors = problem.Fields.ToDictionary(f => f.Key, _ => "Validation_Server", StringComparer.Ordinal);
+        if (problem.Code == "registration.company-code-taken")
+        {
+            _errors["companyCode"] = "Code_Taken";
+        }
+
+        if (_errors.Keys.Any(k => k is "companyName" or "industry" or "country" or "timeZone" or "companyCode"))
+        {
+            _step = 0;
+        }
+        else if (_errors.Keys.Any(k => k is "adminFullName" or "adminEmail" or "password"))
+        {
+            _step = 1;
+        }
+    }
+
+    private void StartCountdown()
+    {
+        _countdown?.Cancel();
+        _countdown?.Dispose();
+        _countdown = new CancellationTokenSource();
+        _resendSeconds = 60;
+        _ = RunCountdownAsync(_countdown.Token);
+    }
+
+    private async Task RunCountdownAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while (_resendSeconds > 0 && await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                _resendSeconds--;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Page closed or countdown restarted.
+        }
+    }
+
+    /// <summary>Renders a translated text whose {0}, {1} placeholders are markup, keeping the word order of each language.</summary>
+    private static RenderFragment Format(string format, params RenderFragment[] parts) => builder =>
+    {
+        var pieces = Regex.Split(format, @"\{(\d)\}");
+        for (var i = 0; i < pieces.Length; i++)
+        {
+            if (i % 2 == 0)
+            {
+                builder.AddContent(i, pieces[i]);
+            }
+            else
+            {
+                builder.AddContent(i, parts[int.Parse(pieces[i], CultureInfo.InvariantCulture)]);
+            }
+        }
+    };
+
+    private static RenderFragment Strong(string text) => builder =>
+    {
+        builder.OpenElement(0, "strong");
+        builder.AddContent(1, text);
+        builder.CloseElement();
+    };
+
+    /// <summary>A link to a legal page when its URL is configured, otherwise the plain name.</summary>
+    private RenderFragment LegalLink(string setting, string text) => builder =>
+    {
+        var url = Configuration[setting];
+        if (Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps)
+        {
+            builder.OpenElement(0, "a");
+            builder.AddAttribute(1, "href", uri.AbsoluteUri);
+            builder.AddAttribute(2, "target", "_blank");
+            builder.AddAttribute(3, "rel", "noopener");
+            builder.AddContent(4, text);
+            builder.CloseElement();
+        }
+        else
+        {
+            builder.AddContent(5, text);
+        }
+    };
+
+    private RenderFragment Value(string? value) => builder =>
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            builder.OpenElement(0, "span");
+            builder.AddAttribute(1, "class", "wfe-summary-empty");
+            builder.AddContent(2, P["Summary_NotSet"]);
+            builder.CloseElement();
+        }
+        else
+        {
+            builder.AddContent(3, value);
+        }
+    };
+
+    private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    public ValueTask DisposeAsync()
+    {
+        _countdown?.Cancel();
+        _countdown?.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

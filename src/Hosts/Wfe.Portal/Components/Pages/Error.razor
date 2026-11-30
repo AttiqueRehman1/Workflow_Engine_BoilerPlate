@@ -1,0 +1,9 @@
+@page "/error"
+@inject IStringLocalizer<PortalResource> P
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@P["Error_Title"] · @L["App_Name"]</PageTitle>
+
+<RadzenCard class="wfe-card">
+    <EmptyState Icon="error" Title="@P["Error_Title"]" Body="@P["Error_Body"]" />
+</RadzenCard>

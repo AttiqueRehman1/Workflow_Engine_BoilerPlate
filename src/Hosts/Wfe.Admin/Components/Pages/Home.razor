@@ -1,0 +1,17 @@
+@page "/"
+@inject IStringLocalizer<AdminResource> P
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@P["Dashboard_Title"] · @L["App_Name"]</PageTitle>
+
+<PageHeader Title="@P["Dashboard_Title"]"
+            Description="@P["Dashboard_Description"]"
+            Breadcrumbs="@Crumbs" />
+
+<RadzenCard class="wfe-card">
+    <EmptyState Icon="monitor_heart" Title="@P["Dashboard_EmptyTitle"]" Body="@P["Dashboard_EmptyBody"]" />
+</RadzenCard>
+
+@code {
+    private IReadOnlyList<Breadcrumb> Crumbs => [new Breadcrumb(P["Dashboard_Title"])];
+}

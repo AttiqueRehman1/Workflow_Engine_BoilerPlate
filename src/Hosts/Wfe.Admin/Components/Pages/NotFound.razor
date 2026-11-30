@@ -1,0 +1,8 @@
+@page "/not-found"
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["NotFound_Title"] · @L["App_Name"]</PageTitle>
+
+<RadzenCard class="wfe-card">
+    <EmptyState Icon="search_off" Title="@L["NotFound_Title"]" Body="@L["NotFound_Body"]" />
+</RadzenCard>

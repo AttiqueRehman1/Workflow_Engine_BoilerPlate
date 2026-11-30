@@ -1,0 +1,27 @@
+@* Empty state (design doc 07): icon, an inviting title, one sentence and optional action. *@
+<div class="wfe-empty" role="status">
+    <span class="wfe-empty-icon" aria-hidden="true"><RadzenIcon Icon="@Icon" /></span>
+    <h2>@Title</h2>
+    @if (!string.IsNullOrEmpty(Body))
+    {
+        <p>@Body</p>
+    }
+    @if (Actions is not null)
+    {
+        <div class="wfe-empty-actions">@Actions</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Icon { get; set; } = "inbox";
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Body { get; set; }
+
+    [Parameter]
+    public RenderFragment? Actions { get; set; }
+}

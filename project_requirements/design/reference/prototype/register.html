@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register your company · FlowEngine</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="reg">
+  <header class="reg-top">
+    <div class="brand"><div class="logo"><span class="ms">account_tree</span></div><div class="brand-name">FlowEngine<small>Company registration</small></div></div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="lang"><button class="on" data-dir="ltr">EN</button><button data-dir="rtl">عربي</button></div>
+      <a href="signin.html" class="only-desktop" style="font-size:13px">Already registered? Sign in</a>
+    </div>
+  </header>
+
+  <main class="reg-main" data-wizard>
+    <div>
+      <h1>Register your company</h1>
+      <p style="color:var(--text-2);margin-top:2px">Create a workspace for your company. It takes about 3 minutes.</p>
+    </div>
+
+    <div class="stepper" aria-label="Registration progress">
+      <div class="st"><div class="n">1</div><div><strong>Company</strong><small>Basic details</small></div></div>
+      <div class="st-line"></div>
+      <div class="st"><div class="n">2</div><div><strong>Admin account</strong><small>Workspace owner</small></div></div>
+      <div class="st-line"></div>
+      <div class="st"><div class="n">3</div><div><strong>Workspace</strong><small>Branding and template</small></div></div>
+      <div class="st-line"></div>
+      <div class="st"><div class="n">4</div><div><strong>Verify</strong><small>Email and terms</small></div></div>
+    </div>
+
+    <div class="reg-grid">
+      <div class="card">
+        <!-- Step 1 -->
+        <section class="wiz-step card-body">
+          <div><h2>Company details</h2><p class="muted" style="font-size:13px">This identifies your company across the platform.</p></div>
+          <div class="grid-2">
+            <div class="field span-2"><label for="companyName">Company name<span class="req">*</span></label><input id="companyName" type="text" value="Ministry of Finance" required><span class="err">Enter your company name</span></div>
+            <div class="field"><label for="industry">Industry<span class="req">*</span></label>
+              <select id="industry" required><option>Government</option><option>Insurance</option><option>Legal</option><option>Banking and finance</option><option>Healthcare</option><option>Other</option></select></div>
+            <div class="field"><label for="size">Company size</label><select id="size"><option>1–50</option><option>51–200</option><option selected>201–1,000</option><option>1,000+</option></select></div>
+            <div class="field"><label for="country">Country<span class="req">*</span></label><select id="country" required><option>Kuwait</option><option>Pakistan</option><option>Saudi Arabia</option><option>United Arab Emirates</option></select></div>
+            <div class="field"><label for="tz">Time zone<span class="req">*</span></label><select id="tz"><option>(UTC+03:00) Kuwait, Riyadh</option><option>(UTC+05:00) Karachi</option><option>(UTC+04:00) Dubai</option></select></div>
+            <div class="field"><label for="lang">Default language</label><select id="lang"><option>Arabic and English</option><option>English</option><option>Arabic</option></select></div>
+            <div class="field"><label for="companyCode">Company code<span class="req">*</span></label>
+              <div class="input-prefix"><span>flowengine.app/</span><input id="companyCode" type="text" value="ministry-of-finance" required></div>
+              <span class="hint">Used to sign in and in your API URLs. Letters, numbers and dashes.</span><span class="err">Enter a company code</span></div>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="wiz-step card-body">
+          <div><h2>Admin account</h2><p class="muted" style="font-size:13px">This person becomes the company admin and can invite others later.</p></div>
+          <div class="grid-2">
+            <div class="field"><label for="fullName">Full name<span class="req">*</span></label><input id="fullName" type="text" value="Zaeem Ahmed" required><span class="err">Enter the admin's full name</span></div>
+            <div class="field"><label for="jobTitle">Job title</label><input id="jobTitle" type="text" value="IT manager"></div>
+            <div class="field"><label for="adminEmail">Work email<span class="req">*</span></label><div class="input-icon"><span class="ms">mail</span><input id="adminEmail" type="email" value="admin@mofa.gov.kw" required></div><span class="err">Enter a valid work email</span></div>
+            <div class="field"><label for="phone">Mobile number</label><div class="input-icon"><span class="ms">call</span><input id="phone" type="tel" placeholder="+965 5000 0000"></div></div>
+            <div class="field"><label for="pw">Password<span class="req">*</span></label><input id="pw" type="password" value="Secure#2026" required>
+              <div class="strength"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="hint">Use 8+ characters with a capital letter, a number and a symbol.</span><span class="err">Enter a password</span></div>
+            <div class="field"><label for="pw2">Confirm password<span class="req">*</span></label><input id="pw2" type="password" value="Secure#2026" required><span class="err">Confirm the password</span></div>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="wiz-step card-body">
+          <div><h2>Workspace setup</h2><p class="muted" style="font-size:13px">Your logo and colour are applied to your portal and to embedded widgets. You can change them later.</p></div>
+          <div class="grid-2">
+            <div class="field"><label>Company logo</label><div class="upload"><span class="ms">cloud_upload</span><strong>Drop logo here</strong> or <a href="#">browse</a><br><small class="muted">PNG or SVG, up to 1 MB</small></div></div>
+            <div class="field"><label>Brand colour</label>
+              <div class="swatches">
+                <span class="swatch on" data-c="#2F5BEA" style="background:#2F5BEA" title="Blue"></span>
+                <span class="swatch" data-c="#0E7C66" style="background:#0E7C66" title="Teal"></span>
+                <span class="swatch" data-c="#6D28D9" style="background:#6D28D9" title="Violet"></span>
+                <span class="swatch" data-c="#B45309" style="background:#B45309" title="Amber"></span>
+                <span class="swatch" data-c="#9F1239" style="background:#9F1239" title="Maroon"></span>
+                <span class="swatch" data-c="#1F2937" style="background:#1F2937" title="Graphite"></span>
+              </div><span class="hint">Pick one or enter a hex code. Status colours (success, warning, danger) never change.</span></div>
+          </div>
+          <div class="field"><label>Start from a template</label>
+            <div class="tpl">
+              <label class="radio-card"><input type="radio" name="tpl" checked><span class="ms">add_box</span><span><strong>Blank workspace</strong><small>Set up modules yourself</small></span></label>
+              <label class="radio-card"><input type="radio" name="tpl"><span class="ms">approval</span><span><strong>Simple approval</strong><small>Submit, review, approve or reject</small></span></label>
+              <label class="radio-card"><input type="radio" name="tpl"><span class="ms">gavel</span><span><strong>Case management</strong><small>Sector head, lawyer, court</small></span></label>
+              <label class="radio-card"><input type="radio" name="tpl"><span class="ms">shield</span><span><strong>Insurance endorsement</strong><small>Submit, approver, customer review</small></span></label>
+            </div></div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="wiz-step card-body">
+          <div><h2>Verify your email</h2><p class="muted" style="font-size:13px">We sent a 6-digit code to <strong style="color:var(--text)">admin@mofa.gov.kw</strong>.</p></div>
+          <div class="field"><label>Verification code</label>
+            <div class="otp"><input type="text" maxlength="1" value="4"><input type="text" maxlength="1" value="8"><input type="text" maxlength="1" value="2"><input type="text" maxlength="1"><input type="text" maxlength="1"><input type="text" maxlength="1"></div>
+            <span class="hint">Didn't get it? <a href="#">Resend code</a> in 0:42</span></div>
+          <div class="notice info"><span class="ms">info</span><span>Your workspace starts in <strong>Sandbox</strong>. Switch to Live from Settings when your workflows are ready.</span></div>
+          <label class="check"><input type="checkbox" checked> <span>I agree to the <a href="#">Terms of service</a> and <a href="#">Privacy policy</a></span></label>
+        </section>
+
+        <div class="card-foot wiz-foot" style="color:inherit">
+          <button class="btn btn-secondary" data-back><span class="ms">arrow_back</span>Back</button>
+          <button class="btn btn-primary" data-next>Continue<span class="ms">arrow_forward</span></button>
+        </div>
+      </div>
+
+      <aside class="card summary">
+        <div class="card-head"><h3>Summary</h3><span class="ms" style="color:var(--text-muted)">fact_check</span></div>
+        <div class="card-body"><dl>
+          <div><dt>Company</dt><dd data-sum="companyName"></dd></div>
+          <div><dt>Industry</dt><dd data-sum="industry"></dd></div>
+          <div><dt>Workspace URL</dt><dd data-sum="companyCode"></dd></div>
+          <div><dt>Country</dt><dd data-sum="country"></dd></div>
+          <div><dt>Admin</dt><dd data-sum="fullName"></dd></div>
+          <div><dt>Admin email</dt><dd data-sum="adminEmail"></dd></div>
+        </dl></div>
+      </aside>
+    </div>
+    <p class="center only-mobile-block">Already registered? <a href="signin.html">Sign in</a></p>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

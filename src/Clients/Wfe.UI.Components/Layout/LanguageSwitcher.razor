@@ -1,0 +1,18 @@
+@* EN | عربي switch (design doc 15). Reloads the page so the new culture and direction apply. *@
+@inject IStringLocalizer<SharedResource> L
+@inject NavigationManager Navigation
+
+<RadzenButton Icon="translate" Text="@L["Language_SwitchTo"]" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base"
+              class="wfe-lang" Click="Switch" title="@L["Language_SwitchToLabel"]" aria-label="@L["Language_SwitchToLabel"]" />
+
+@code {
+    private void Switch()
+    {
+        var target = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == UiCultures.Arabic
+            ? UiCultures.English
+            : UiCultures.Arabic;
+        var returnUrl = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+
+        Navigation.NavigateTo(UiCultures.SwitchUrl(target, returnUrl), forceLoad: true);
+    }
+}

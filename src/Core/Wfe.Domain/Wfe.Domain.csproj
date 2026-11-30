@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>

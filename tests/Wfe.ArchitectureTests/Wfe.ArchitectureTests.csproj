@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Wfe.ArchitectureTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" />
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\Wfe.Domain\Wfe.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Core\Wfe.Engine\Wfe.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Core\Wfe.Contracts\Wfe.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Core\Wfe.Application\Wfe.Application.csproj" />
+    <ProjectReference Include="..\..\src\Infrastructure\Wfe.Infrastructure\Wfe.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Api\Wfe.Api.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Worker\Wfe.Worker.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Admin\Wfe.Admin.csproj" />
+    <ProjectReference Include="..\..\src\Hosts\Wfe.Portal\Wfe.Portal.csproj" />
+    <ProjectReference Include="..\..\src\Clients\Wfe.Client\Wfe.Client.csproj" />
+    <ProjectReference Include="..\..\src\Clients\Wfe.UI.Components\Wfe.UI.Components.csproj" />
+  </ItemGroup>
+</Project>

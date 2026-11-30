@@ -1,0 +1,79 @@
+@page "/verify-email"
+@layout AuthLayout
+@using Wfe.Client.Manage
+@inject IStringLocalizer<PortalResource> P
+@inject IStringLocalizer<SharedResource> L
+@inject IRegistrationClient Registration
+
+@* Landing page of the emailed verification link: /verify-email?company=...&token=...
+   The token is sent to the API once, after the page becomes interactive. *@
+
+<PageTitle>@P["VerifyPage_Title"] · @L["App_Name"]</PageTitle>
+
+<RadzenCard class="wfe-card">
+    @switch (_state)
+    {
+        case State.Checking:
+            <EmptyState Icon="hourglass_top" Title="@P["VerifyPage_Checking"]" />
+            break;
+        case State.Active:
+            <EmptyState Icon="check_circle" Title="@P["VerifyPage_Success"]" Body="@string.Format(CultureInfo.CurrentCulture, P["VerifyPage_SuccessBody"], Company)" />
+            break;
+        case State.Missing:
+            <EmptyState Icon="link_off" Title="@P["VerifyPage_Title"]" Body="@P["VerifyPage_MissingLink"]" />
+            break;
+        default:
+            <div class="wfe-empty">
+                <ProblemDetailsAlert Problem="@_problem" />
+                <a href="/register">@P["VerifyPage_StartAgain"]</a>
+            </div>
+            break;
+    }
+</RadzenCard>
+
+@code {
+    private State _state = State.Checking;
+    private ApiProblem? _problem;
+
+    private enum State
+    {
+        Checking,
+        Active,
+        Failed,
+        Missing,
+    }
+
+    [SupplyParameterFromQuery(Name = "company")]
+    public string? Company { get; set; }
+
+    [SupplyParameterFromQuery(Name = "token")]
+    public string? Token { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !RendererInfo.IsInteractive)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(Company) || string.IsNullOrWhiteSpace(Token))
+        {
+            _state = State.Missing;
+            StateHasChanged();
+            return;
+        }
+
+        try
+        {
+            await Registration.VerifyEmailAsync(new VerifyEmailRequest(code: null, companyCode: Company, token: Token), CancellationToken.None);
+            _state = State.Active;
+        }
+        catch (Exception ex) when (ApiProblem.IsCallFailure(ex))
+        {
+            _problem = ApiProblem.From(ex);
+            _state = State.Failed;
+        }
+
+        StateHasChanged();
+    }
+}

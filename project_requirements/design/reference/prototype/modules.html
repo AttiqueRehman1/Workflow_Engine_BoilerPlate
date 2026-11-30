@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules · FlowEngine</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="modules.html">
+<div data-shell>
+  <div class="page-head">
+    <div>
+      <div class="crumbs"><span class="ms">home</span><a href="dashboard.html">Dashboard</a><span class="ms">chevron_right</span><span>Design</span><span class="ms">chevron_right</span><span>Modules</span></div>
+      <h1>Modules</h1>
+      <p>A module is a business area (Cases, Policies, Endorsements) that owns its triggers, entities and workflows.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary"><span class="ms">download</span>Export</button>
+      <button class="btn btn-primary hide-sm" data-open="moduleModal"><span class="ms">add</span>New module</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="input-icon"><span class="ms">search</span><input type="search" placeholder="Search modules"></div>
+      <select aria-label="Status"><option>All statuses</option><option>Active</option><option>Inactive</option><option>Draft</option></select>
+      <div class="grow"></div>
+      <button class="btn btn-ghost btn-sm"><span class="ms">filter_list</span>More filters</button>
+      <button class="icon-btn" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button>
+    </div>
+    <div class="table-wrap"><table class="dt stack">
+      <thead><tr><th>Module</th><th>Code</th><th>Triggers</th><th>Entities</th><th>Workflows</th><th>Status</th><th>Last updated</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="primary"><div class="cell-main"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">gavel</span></div><div><strong>Cases</strong><small>Legal case intake and handling</small></div></div></td>
+          <td data-label="Code"><code>CASES</code></td><td data-label="Triggers">4</td><td data-label="Entities">3</td><td data-label="Workflows">2</td>
+          <td data-label="Status"><span class="badge b-success">Active</span></td><td data-label="Last updated" class="hide-sm">Today, 09:12<br><small class="muted">by Zaeem Ahmed</small></td>
+          <td class="actions-cell"><div class="actions">
+            <button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button>
+            <button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="moduleModal"><span class="ms">edit</span></button>
+            <button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button>
+            <button class="icon-btn delete" title="Delete" aria-label="Delete" data-open="confirmDelete"><span class="ms">delete</span></button></div></td>
+        </tr>
+        <tr>
+          <td class="primary"><div class="cell-main"><div class="ic" style="background:var(--success-soft);color:var(--success)"><span class="ms">shield</span></div><div><strong>Policies</strong><small>Policy issuance for all LOBs</small></div></div></td>
+          <td data-label="Code"><code>POLICY</code></td><td data-label="Triggers">3</td><td data-label="Entities">2</td><td data-label="Workflows">3</td>
+          <td data-label="Status"><span class="badge b-success">Active</span></td><td data-label="Last updated" class="hide-sm">Yesterday<br><small class="muted">by Sara Al-Mutairi</small></td>
+          <td class="actions-cell"><div class="actions">
+            <button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button>
+            <button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="moduleModal"><span class="ms">edit</span></button>
+            <button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button>
+            <button class="icon-btn delete" title="Delete" aria-label="Delete" data-open="confirmDelete"><span class="ms">delete</span></button></div></td>
+        </tr>
+        <tr>
+          <td class="primary"><div class="cell-main"><div class="ic" style="background:var(--purple-soft);color:var(--purple)"><span class="ms">edit_document</span></div><div><strong>Endorsements</strong><small>Changes to issued policies</small></div></div></td>
+          <td data-label="Code"><code>ENDORSE</code></td><td data-label="Triggers">2</td><td data-label="Entities">2</td><td data-label="Workflows">1</td>
+          <td data-label="Status"><span class="badge b-success">Active</span></td><td data-label="Last updated" class="hide-sm">22 Nov 2026<br><small class="muted">by Zaeem Ahmed</small></td>
+          <td class="actions-cell"><div class="actions">
+            <button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button>
+            <button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="moduleModal"><span class="ms">edit</span></button>
+            <button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button>
+            <button class="icon-btn delete" title="Delete" aria-label="Delete" data-open="confirmDelete"><span class="ms">delete</span></button></div></td>
+        </tr>
+        <tr>
+          <td class="primary"><div class="cell-main"><div class="ic" style="background:var(--warning-soft);color:var(--warning)"><span class="ms">event</span></div><div><strong>Meetings</strong><small>Meeting requests and minutes</small></div></div></td>
+          <td data-label="Code"><code>MEET</code></td><td data-label="Triggers">1</td><td data-label="Entities">1</td><td data-label="Workflows">0</td>
+          <td data-label="Status"><span class="badge b-neutral">Draft</span></td><td data-label="Last updated" class="hide-sm">18 Nov 2026<br><small class="muted">by Khalid Al-Sabah</small></td>
+          <td class="actions-cell"><div class="actions">
+            <button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button>
+            <button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="moduleModal"><span class="ms">edit</span></button>
+            <button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button>
+            <button class="icon-btn delete" title="Delete" aria-label="Delete" data-open="confirmDelete"><span class="ms">delete</span></button></div></td>
+        </tr>
+        <tr>
+          <td class="primary"><div class="cell-main"><div class="ic" style="background:#EEF1F6;color:var(--text-2)"><span class="ms">payments</span></div><div><strong>Claims</strong><small>Motor and marine claims</small></div></div></td>
+          <td data-label="Code"><code>CLAIMS</code></td><td data-label="Triggers">2</td><td data-label="Entities">2</td><td data-label="Workflows">1</td>
+          <td data-label="Status"><span class="badge b-danger">Inactive</span></td><td data-label="Last updated" class="hide-sm">02 Nov 2026<br><small class="muted">by Zaeem Ahmed</small></td>
+          <td class="actions-cell"><div class="actions">
+            <button class="icon-btn view" title="View" aria-label="View"><span class="ms">visibility</span></button>
+            <button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="moduleModal"><span class="ms">edit</span></button>
+            <button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button>
+            <button class="icon-btn delete" title="Delete" aria-label="Delete" data-open="confirmDelete"><span class="ms">delete</span></button></div></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <div class="card-foot"><span>Showing 1–5 of 5 modules</span><div class="pager"><button aria-label="Previous"><span class="ms sm">chevron_left</span></button><button class="on">1</button><button aria-label="Next"><span class="ms sm">chevron_right</span></button></div></div>
+  </div>
+</div>
+
+<!-- Create / edit module -->
+<div class="overlay" id="moduleModal" role="dialog" aria-modal="true" aria-labelledby="mmT">
+  <div class="modal">
+    <div class="modal-head"><div><h2 id="mmT">New module</h2><p>Group related triggers, entities and workflows.</p></div><button class="icon-btn" data-close aria-label="Close"><span class="ms">close</span></button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field"><label>Module name<span class="req">*</span></label><input type="text" value="Cases"></div>
+        <div class="field"><label>Code<span class="req">*</span></label><input type="text" class="mono" value="CASES"><span class="hint">Used in API calls. Can't change after publishing.</span></div>
+        <div class="field span-2"><label>Description</label><textarea>Legal case intake and handling from filing to court judgment.</textarea></div>
+        <div class="field"><label>Owner department</label><select><option>Legal affairs</option><option>Underwriting</option><option>Finance</option></select></div>
+        <div class="field"><label>Reference prefix</label><input type="text" value="CS-"><span class="hint">Instances are numbered CS-0001, CS-0002…</span></div>
+      </div>
+      <div class="field"><label>Icon</label>
+        <div class="icon-pick">
+          <button class="on" aria-label="gavel"><span class="ms">gavel</span></button><button aria-label="shield"><span class="ms">shield</span></button><button aria-label="document"><span class="ms">edit_document</span></button>
+          <button aria-label="event"><span class="ms">event</span></button><button aria-label="payments"><span class="ms">payments</span></button><button aria-label="folder"><span class="ms">folder</span></button>
+          <button aria-label="person"><span class="ms">badge</span></button><button aria-label="inventory"><span class="ms">inventory_2</span></button></div></div>
+      <label class="switch"><input type="checkbox" checked> Active — triggers in this module can start workflows</label>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" data-toast="Module saved"><span class="ms">save</span>Save module</button></div>
+  </div>
+</div>
+
+<!-- Delete confirmation -->
+<div class="overlay" id="confirmDelete" role="alertdialog" aria-modal="true">
+  <div class="modal sm">
+    <div class="modal-body" style="padding-top:24px">
+      <div class="confirm-ic"><span class="ms">delete</span></div>
+      <div><h2>Delete module "Cases"?</h2><p style="color:var(--text-2);margin-top:6px">This removes 4 triggers, 3 entities and 2 workflows. Running instances keep their history. You can't undo this.</p></div>
+      <div class="field"><label>Type <strong>CASES</strong> to confirm</label><input type="text" placeholder="CASES"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-danger" data-toast="Module deleted"><span class="ms">delete</span>Delete module</button></div>
+  </div>
+</div>
+
+<button class="fab" aria-label="New module" data-open="moduleModal"><span class="ms">add</span></button>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

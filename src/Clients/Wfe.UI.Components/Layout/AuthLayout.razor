@@ -1,0 +1,26 @@
+@* Layout for the registration screens (design doc 09, screenshots 02-05): no sidebar; white top
+   bar with logo, product name and "Company registration", the EN | عربي toggle and "Already
+   registered? Sign in"; content max 1120 px. Sign-in gets its own split layout in feature 3. *@
+@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> L
+
+<div class="wfe-auth">
+    <header class="wfe-auth-top">
+        <a class="wfe-auth-brand" href="/">
+            <span class="wfe-auth-logo" aria-hidden="true"><RadzenIcon Icon="account_tree" /></span>
+            <span class="wfe-auth-brand-name">@L["App_Name"]<small>@L["Auth_CompanyRegistration"]</small></span>
+        </a>
+        <span class="wfe-spacer"></span>
+        <LanguageToggle />
+        <a class="wfe-auth-signin wfe-only-desktop" href="@SignInPath">@L["Auth_AlreadyRegistered"] @L["Auth_SignIn"]</a>
+    </header>
+    <main id="main" class="wfe-auth-content">
+        @Body
+        <p class="wfe-auth-signin-mobile wfe-only-mobile">@L["Auth_AlreadyRegistered"] <a href="@SignInPath">@L["Auth_SignIn"]</a></p>
+    </main>
+</div>
+
+@code {
+    /// <summary>The sign-in screen (feature 3).</summary>
+    private const string SignInPath = "/signin";
+}

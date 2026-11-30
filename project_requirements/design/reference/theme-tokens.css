@@ -1,0 +1,75 @@
+/* =========================================================
+   Headless Workflow Engine — design tokens
+   Copy to wwwroot/css/theme-tokens.css and load AFTER the Radzen theme CSS.
+   Rules: docs/design/02-color-system.md, 03-typography-spacing-shape.md
+   --brand* values are overridden per company at runtime (docs/design/14).
+   ========================================================= */
+
+:root {
+  /* Brand (overridable per company from registration step 3) */
+  --brand: #2F5BEA;
+  --brand-hover: #2447C0;
+  --brand-soft: #EAF0FE;
+  --brand-text: #1E3FA8;
+
+  /* Navigation */
+  --nav-bg: #0F1B3D;
+  --nav-text: #C3CCE3;
+  --nav-text-muted: #7D89A8;
+  --nav-active-bg: rgba(255,255,255,.08);
+
+  /* Neutrals */
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #F9FAFC;
+  --border: #E3E8F0;
+  --border-strong: #CBD3E1;
+  --text: #1B2333;
+  --text-2: #5B6478;
+  --text-muted: #8A93A6;
+
+  /* Semantic */
+  --success: #16A34A; --success-hover: #12843C; --success-soft: #E7F6EC; --success-text: #11712F;
+  --warning: #D97706; --warning-hover: #B46205; --warning-soft: #FDF3E2; --warning-text: #92500A;
+  --danger:  #DC2626; --danger-hover: #B91C1C;  --danger-soft: #FDECEC;  --danger-text: #A11B1B;
+  --info:    #0284C7; --info-hover: #0369A1;    --info-soft: #E3F3FB;    --info-text: #075985;
+  --purple:  #7C3AED; --purple-soft: #F1EAFE;   --purple-text: #5B21B6;
+
+  /* Shape and spacing (4px grid) */
+  --r-sm: 6px; --r: 8px; --r-lg: 12px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --shadow-1: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --shadow-2: 0 12px 32px rgba(16,24,40,.16);
+
+  --topbar-h: 60px;
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --control-h: 38px;
+}
+
+/* Radzen theme mapping — check names against the installed Radzen theme version */
+:root {
+  --rz-primary: var(--brand);
+  --rz-primary-dark: var(--brand-hover);
+  --rz-primary-darker: var(--brand-hover);
+  --rz-primary-light: var(--brand-soft);
+  --rz-primary-lighter: var(--brand-soft);
+  --rz-on-primary: #FFFFFF;
+  --rz-success: var(--success);
+  --rz-warning: var(--warning);
+  --rz-danger: var(--danger);
+  --rz-info: var(--info);
+  --rz-base-background-color: var(--bg);
+  --rz-text-color: var(--text);
+  --rz-text-secondary-color: var(--text-2);
+  --rz-border-radius: var(--r);
+  --rz-text-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}

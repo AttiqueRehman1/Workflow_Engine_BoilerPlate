@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Wfe.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Wfe.Domain\Wfe.Domain.csproj" />
+    <ProjectReference Include="..\Wfe.Engine\Wfe.Engine.csproj" />
+    <ProjectReference Include="..\Wfe.Contracts\Wfe.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Wfe.Application.Tests" />
+  </ItemGroup>
+</Project>

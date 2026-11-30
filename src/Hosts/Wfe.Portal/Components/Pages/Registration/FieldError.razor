@@ -1,0 +1,16 @@
+@* The translated error under a form field, linked by aria-describedby="{Field}-error". *@
+@if (Errors.TryGetValue(Field, out var key))
+{
+    <span id="@($"{Field}-error")" class="wfe-field-error" role="alert">@P[key]</span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Field { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyDictionary<string, string> Errors { get; set; } = new Dictionary<string, string>();
+
+    [Parameter, EditorRequired]
+    public IStringLocalizer<PortalResource> P { get; set; } = default!;
+}

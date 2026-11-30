@@ -1,0 +1,63 @@
+@* The authenticated app shell (design doc 04, 10, 14): top bar, navy sidebar, content.
+   With ?embed=true (inside a host app's iframe) only the content renders. *@
+@inject IStringLocalizer<SharedResource> L
+@inject NavigationManager NavigationManager
+
+@if (EmbedMode.IsEmbed(NavigationManager.Uri))
+{
+    <main id="main" class="wfe-embed-content">
+        @ChildContent
+    </main>
+}
+else
+{
+    <a class="wfe-skip" href="#main">@L["Shell_SkipToContent"]</a>
+    <RadzenLayout class="wfe-shell">
+        <RadzenHeader class="wfe-topbar">
+            <div class="wfe-topbar-row">
+                <RadzenButton Icon="menu" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.Medium"
+                              class="wfe-icon-btn" Click="ToggleSidebar"
+                              title="@L["Shell_ToggleSidebar"]" aria-label="@L["Shell_ToggleSidebar"]"
+                              aria-expanded="@(_expanded ? "true" : "false")" />
+                <span class="wfe-spacer"></span>
+                @TopBarActions
+                <LanguageSwitcher />
+            </div>
+        </RadzenHeader>
+        <RadzenSidebar @bind-Expanded="_expanded" class="wfe-sidebar">
+            <div class="wfe-brand">
+                <span class="wfe-brand-tile" aria-hidden="true"><RadzenIcon Icon="account_tree" /></span>
+                <span class="wfe-brand-name">@L["App_Name"]<small>@Tagline</small></span>
+            </div>
+            <nav aria-label="@L["Shell_MainNavigation"]">
+                @Navigation?.Invoke(_expanded)
+            </nav>
+        </RadzenSidebar>
+        <RadzenBody class="wfe-content">
+            <main id="main" class="wfe-page">
+                @ChildContent
+            </main>
+        </RadzenBody>
+    </RadzenLayout>
+}
+
+@code {
+    private bool _expanded = true;
+
+    /// <summary>Second line under the product name, for example "Company portal".</summary>
+    [Parameter, EditorRequired]
+    public string Tagline { get; set; } = string.Empty;
+
+    /// <summary>The sidebar menu. The context is true while the sidebar is expanded.</summary>
+    [Parameter]
+    public RenderFragment<bool>? Navigation { get; set; }
+
+    /// <summary>Extra top bar items placed before the language switch.</summary>
+    [Parameter]
+    public RenderFragment? TopBarActions { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private void ToggleSidebar() => _expanded = !_expanded;
+}

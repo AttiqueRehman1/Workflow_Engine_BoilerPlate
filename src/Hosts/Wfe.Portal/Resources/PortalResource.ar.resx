@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Portal_Tagline" xml:space="preserve">
+    <value>بوابة الشركة</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="Dashboard_Description" xml:space="preserve">
+    <value>إليك ما يحدث في مساحة عملك اليوم.</value>
+  </data>
+  <data name="Dashboard_EmptyTitle" xml:space="preserve">
+    <value>مساحة عملك جاهزة</value>
+  </data>
+  <data name="Dashboard_EmptyBody" xml:space="preserve">
+    <value>ستظهر هنا خطوات الإعداد والأعداد وأحدث المثيلات أثناء إعداد شركتك.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>حدث خطأ ما</value>
+  </data>
+  <data name="Error_Body" xml:space="preserve">
+    <value>أعد تحميل الصفحة. إذا تكرر ذلك، فتواصل مع المسؤول.</value>
+  </data>
+  <data name="Register_Title" xml:space="preserve">
+    <value>سجّل شركتك</value>
+  </data>
+  <data name="Register_Description" xml:space="preserve">
+    <value>أنشئ مساحة عمل لشركتك. يستغرق ذلك نحو 3 دقائق.</value>
+  </data>
+  <data name="Register_StepCompany" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="Register_StepAdmin" xml:space="preserve">
+    <value>حساب المسؤول</value>
+  </data>
+  <data name="Register_StepWorkspace" xml:space="preserve">
+    <value>مساحة العمل</value>
+  </data>
+  <data name="Register_StepVerify" xml:space="preserve">
+    <value>التحقق</value>
+  </data>
+  <data name="Field_CompanyName" xml:space="preserve">
+    <value>اسم الشركة</value>
+  </data>
+  <data name="Field_Industry" xml:space="preserve">
+    <value>القطاع</value>
+  </data>
+  <data name="Field_CompanySize" xml:space="preserve">
+    <value>حجم الشركة</value>
+  </data>
+  <data name="Field_Country" xml:space="preserve">
+    <value>الدولة</value>
+  </data>
+  <data name="Field_TimeZone" xml:space="preserve">
+    <value>المنطقة الزمنية</value>
+  </data>
+  <data name="Field_DefaultLanguage" xml:space="preserve">
+    <value>اللغة الافتراضية</value>
+  </data>
+  <data name="Field_CompanyCode" xml:space="preserve">
+    <value>رمز الشركة</value>
+  </data>
+  <data name="Hint_CompanyCode" xml:space="preserve">
+    <value>تستخدمه لتسجيل الدخول وفي روابط واجهة البرمجة. أحرف وأرقام وشرطات.</value>
+  </data>
+  <data name="Code_Available" xml:space="preserve">
+    <value>رمز الشركة هذا متاح.</value>
+  </data>
+  <data name="Code_Taken" xml:space="preserve">
+    <value>رمز الشركة هذا مستخدم أو غير صالح.</value>
+  </data>
+  <data name="Hint_AdminRole" xml:space="preserve">
+    <value>يصبح هذا الشخص مسؤول الشركة ويمكنه دعوة الآخرين لاحقًا.</value>
+  </data>
+  <data name="Field_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Field_JobTitle" xml:space="preserve">
+    <value>المسمى الوظيفي</value>
+  </data>
+  <data name="Field_WorkEmail" xml:space="preserve">
+    <value>البريد الإلكتروني للعمل</value>
+  </data>
+  <data name="Field_Mobile" xml:space="preserve">
+    <value>رقم الجوال</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Field_BrandColor" xml:space="preserve">
+    <value>لون العلامة التجارية</value>
+  </data>
+  <data name="Hint_BrandColor" xml:space="preserve">
+    <value>اختر لونًا أو أدخل رمزًا سداسيًا. ألوان الحالات (النجاح، التحذير، الخطر) لا تتغير أبدًا.</value>
+  </data>
+  <data name="Workspace_LogoLater" xml:space="preserve">
+    <value>يمكنك إضافة شعار شركتك لاحقًا من ملف الشركة.</value>
+  </data>
+  <data name="Verify_SandboxNotice" xml:space="preserve">
+    <value>تبدأ مساحة عملك في {0}. انتقل إلى البيئة الفعلية من الإعدادات عندما تكون مسارات العمل جاهزة.</value>
+  </data>
+  <data name="Verify_Terms" xml:space="preserve">
+    <value>أوافق على {0} و{1}</value>
+  </data>
+  <data name="Field_Code" xml:space="preserve">
+    <value>رمز التحقق</value>
+  </data>
+  <data name="Verify_Resend" xml:space="preserve">
+    <value>إعادة إرسال الرمز</value>
+  </data>
+  <data name="Verify_ResendIn" xml:space="preserve">
+    <value>بعد {0}</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Button_Continue" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="Button_CreateWorkspace" xml:space="preserve">
+    <value>إنشاء مساحة العمل</value>
+  </data>
+  <data name="Button_Verify" xml:space="preserve">
+    <value>تأكيد البريد الإلكتروني</value>
+  </data>
+  <data name="Done_Title" xml:space="preserve">
+    <value>تم إنشاء مساحة العمل</value>
+  </data>
+  <data name="Done_Body" xml:space="preserve">
+    <value>{0} مفعّلة. سجّل الدخول برمز الشركة {1} وبريدك الإلكتروني.</value>
+  </data>
+  <data name="Summary_Title" xml:space="preserve">
+    <value>الملخص</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>املأ هذا الحقل</value>
+  </data>
+  <data name="Validation_Email" xml:space="preserve">
+    <value>أدخل بريد عمل صالحًا</value>
+  </data>
+  <data name="Validation_CompanyCode" xml:space="preserve">
+    <value>استخدم من 3 إلى 24 حرفًا إنجليزيًا صغيرًا وأرقامًا وشرطات مفردة</value>
+  </data>
+  <data name="Validation_Password" xml:space="preserve">
+    <value>استخدم 8 أحرف على الأقل مع حرف كبير ورقم ورمز</value>
+  </data>
+  <data name="Validation_PasswordMatch" xml:space="preserve">
+    <value>أدخل كلمة المرور نفسها مرتين</value>
+  </data>
+  <data name="Validation_BrandColor" xml:space="preserve">
+    <value>أدخل اللون بالصيغة ‎#RRGGBB</value>
+  </data>
+  <data name="Validation_Terms" xml:space="preserve">
+    <value>وافق على الشروط للمتابعة</value>
+  </data>
+  <data name="Validation_Code" xml:space="preserve">
+    <value>أدخل الرمز المكوّن من 6 أرقام</value>
+  </data>
+  <data name="Validation_Server" xml:space="preserve">
+    <value>راجع هذا الحقل</value>
+  </data>
+  <data name="Industry_Government" xml:space="preserve">
+    <value>حكومي</value>
+  </data>
+  <data name="Industry_Insurance" xml:space="preserve">
+    <value>التأمين</value>
+  </data>
+  <data name="Industry_Legal" xml:space="preserve">
+    <value>القانوني</value>
+  </data>
+  <data name="Industry_BankingAndFinance" xml:space="preserve">
+    <value>البنوك والتمويل</value>
+  </data>
+  <data name="Industry_Healthcare" xml:space="preserve">
+    <value>الرعاية الصحية</value>
+  </data>
+  <data name="Industry_Other" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="Size_UpTo50" xml:space="preserve">
+    <value>1–50</value>
+  </data>
+  <data name="Size_From51To200" xml:space="preserve">
+    <value>51–200</value>
+  </data>
+  <data name="Size_From201To1000" xml:space="preserve">
+    <value>201–1,000</value>
+  </data>
+  <data name="Size_Over1000" xml:space="preserve">
+    <value>1,000+</value>
+  </data>
+  <data name="Language_ArabicAndEnglish" xml:space="preserve">
+    <value>العربية والإنجليزية</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>الإنجليزية</value>
+  </data>
+  <data name="Language_Arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="VerifyPage_Title" xml:space="preserve">
+    <value>تحقق من بريدك الإلكتروني</value>
+  </data>
+  <data name="VerifyPage_Checking" xml:space="preserve">
+    <value>جارٍ التحقق من الرابط…</value>
+  </data>
+  <data name="VerifyPage_Success" xml:space="preserve">
+    <value>شركتك مفعّلة</value>
+  </data>
+  <data name="VerifyPage_SuccessBody" xml:space="preserve">
+    <value>سجّل الدخول برمز الشركة {0} وبريدك الإلكتروني.</value>
+  </data>
+  <data name="VerifyPage_MissingLink" xml:space="preserve">
+    <value>هذا الرابط غير مكتمل. افتح الرابط من البريد مرة أخرى، أو أدخل الرمز في صفحة التسجيل.</value>
+  </data>
+  <data name="VerifyPage_StartAgain" xml:space="preserve">
+    <value>الذهاب إلى التسجيل</value>
+  </data>
+  <data name="Register_StepCompanyHint" xml:space="preserve">
+    <value>البيانات الأساسية</value>
+  </data>
+  <data name="Register_StepAdminHint" xml:space="preserve">
+    <value>مالك مساحة العمل</value>
+  </data>
+  <data name="Register_StepWorkspaceHint" xml:space="preserve">
+    <value>الهوية البصرية</value>
+  </data>
+  <data name="Register_StepVerifyHint" xml:space="preserve">
+    <value>البريد والشروط</value>
+  </data>
+  <data name="Company_Title" xml:space="preserve">
+    <value>بيانات الشركة</value>
+  </data>
+  <data name="Company_Description" xml:space="preserve">
+    <value>تُعرّف هذه البيانات شركتك في المنصة.</value>
+  </data>
+  <data name="Placeholder_Mobile" xml:space="preserve">
+    <value>+965 5000 0000</value>
+  </data>
+  <data name="Workspace_Title" xml:space="preserve">
+    <value>إعداد مساحة العمل</value>
+  </data>
+  <data name="Workspace_Description" xml:space="preserve">
+    <value>يُطبَّق لونك على بوابتك وعلى الأدوات المضمّنة. يمكنك تغييره لاحقًا.</value>
+  </data>
+  <data name="Verify_Title" xml:space="preserve">
+    <value>تحقق من بريدك الإلكتروني</value>
+  </data>
+  <data name="Verify_BeforeSend" xml:space="preserve">
+    <value>وافق على الشروط وأنشئ مساحة العمل، ثم نرسل رمزًا من 6 أرقام إلى {0}.</value>
+  </data>
+  <data name="Verify_Sent" xml:space="preserve">
+    <value>أرسلنا رمزًا من 6 أرقام إلى {0}.</value>
+  </data>
+  <data name="Verify_DidntGetIt" xml:space="preserve">
+    <value>لم يصلك؟</value>
+  </data>
+  <data name="Verify_Sandbox" xml:space="preserve">
+    <value>البيئة التجريبية</value>
+  </data>
+  <data name="Verify_TermsOfService" xml:space="preserve">
+    <value>شروط الخدمة</value>
+  </data>
+  <data name="Verify_PrivacyPolicy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="Summary_Company" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="Summary_WorkspaceUrl" xml:space="preserve">
+    <value>رابط مساحة العمل</value>
+  </data>
+  <data name="Summary_Admin" xml:space="preserve">
+    <value>المسؤول</value>
+  </data>
+  <data name="Summary_AdminEmail" xml:space="preserve">
+    <value>بريد المسؤول</value>
+  </data>
+  <data name="Summary_NotSet" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
+</root>

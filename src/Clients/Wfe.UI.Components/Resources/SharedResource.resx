@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>FlowEngine</value>
+  </data>
+  <data name="Shell_SkipToContent" xml:space="preserve">
+    <value>Skip to content</value>
+  </data>
+  <data name="Shell_ToggleSidebar" xml:space="preserve">
+    <value>Show or hide navigation</value>
+  </data>
+  <data name="Shell_Breadcrumb" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Shell_MainNavigation" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="Language_SwitchTo" xml:space="preserve">
+    <value>عربي</value>
+  </data>
+  <data name="Language_SwitchToLabel" xml:space="preserve">
+    <value>Switch to Arabic</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="NotFound_Body" xml:space="preserve">
+    <value>Check the address, or go back to the dashboard.</value>
+  </data>
+  <data name="Problem_general.unexpected" xml:space="preserve">
+    <value>Something went wrong. Try again.</value>
+  </data>
+  <data name="Problem_general.validation-failed" xml:space="preserve">
+    <value>Some fields need your attention.</value>
+  </data>
+  <data name="Problem_rate-limit.exceeded" xml:space="preserve">
+    <value>Too many attempts. Wait a minute and try again.</value>
+  </data>
+  <data name="Problem_bot-check.failed" xml:space="preserve">
+    <value>We couldn't confirm you're a person. Try again.</value>
+  </data>
+  <data name="Problem_registration.company-code-taken" xml:space="preserve">
+    <value>This company code is already taken. Choose another one.</value>
+  </data>
+  <data name="Problem_registration.email-taken" xml:space="preserve">
+    <value>This email is already registered. Sign in instead, or use another email.</value>
+  </data>
+  <data name="Problem_registration.verification-invalid" xml:space="preserve">
+    <value>This link or code is not valid or has expired. Request a new code.</value>
+  </data>
+  <data name="Problem_auth.invalid-credentials" xml:space="preserve">
+    <value>Email or password is incorrect.</value>
+  </data>
+  <data name="Problem_auth.company-not-verified" xml:space="preserve">
+    <value>Verify your company email before signing in.</value>
+  </data>
+  <data name="Problem_auth.company-not-found" xml:space="preserve">
+    <value>We couldn't find this company code.</value>
+  </data>
+  <data name="Auth_CompanyRegistration" xml:space="preserve">
+    <value>Company registration</value>
+  </data>
+  <data name="Auth_AlreadyRegistered" xml:space="preserve">
+    <value>Already registered?</value>
+  </data>
+  <data name="Auth_SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Language_Label" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Language_EnglishShort" xml:space="preserve">
+    <value>EN</value>
+  </data>
+  <data name="Language_ArabicShort" xml:space="preserve">
+    <value>عربي</value>
+  </data>
+  <data name="Password_Hint" xml:space="preserve">
+    <value>Use 8+ characters with a capital letter, a number and a symbol.</value>
+  </data>
+</root>

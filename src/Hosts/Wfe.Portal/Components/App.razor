@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="@Language" dir="@Direction">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    @* Load order (design doc 14): Radzen theme, tokens, app layout. *@
+    <link rel="stylesheet" href="@Assets["_content/Radzen.Blazor/css/material-base.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/Wfe.UI.Components/css/theme-tokens.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/Wfe.UI.Components/css/app.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <script src="@Assets["_content/Radzen.Blazor/Radzen.Blazor.js"]"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>
+
+@code {
+    private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+    private static string Direction => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+}

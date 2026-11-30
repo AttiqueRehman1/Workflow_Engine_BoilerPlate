@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Verification_Subject" xml:space="preserve">
+    <value>تحقق من بريدك الإلكتروني لـ {0}</value>
+  </data>
+  <data name="Verification_Greeting" xml:space="preserve">
+    <value>مرحبًا {0}،</value>
+  </data>
+  <data name="Verification_Intro" xml:space="preserve">
+    <value>أكّد بريدك الإلكتروني لتفعيل {0} في محرك سير العمل. استخدم الزر أو أدخل الرمز في صفحة التسجيل.</value>
+  </data>
+  <data name="Verification_Button" xml:space="preserve">
+    <value>تأكيد البريد الإلكتروني</value>
+  </data>
+  <data name="Verification_CodeLabel" xml:space="preserve">
+    <value>رمز التحقق الخاص بك</value>
+  </data>
+  <data name="Verification_Expiry" xml:space="preserve">
+    <value>يعمل الرابط والرمز مرة واحدة فقط وتنتهي صلاحيتهما في {0:f} بالتوقيت العالمي.</value>
+  </data>
+  <data name="Verification_Ignore" xml:space="preserve">
+    <value>إذا لم تقم بتسجيل هذه الشركة، فتجاهل هذه الرسالة.</value>
+  </data>
+</root>

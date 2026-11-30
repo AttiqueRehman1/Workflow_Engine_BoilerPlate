@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>FlowEngine</value>
+  </data>
+  <data name="Shell_SkipToContent" xml:space="preserve">
+    <value>انتقل إلى المحتوى</value>
+  </data>
+  <data name="Shell_ToggleSidebar" xml:space="preserve">
+    <value>إظهار التنقل أو إخفاؤه</value>
+  </data>
+  <data name="Shell_Breadcrumb" xml:space="preserve">
+    <value>مسار التنقل</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Shell_MainNavigation" xml:space="preserve">
+    <value>التنقل الرئيسي</value>
+  </data>
+  <data name="Language_SwitchTo" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_SwitchToLabel" xml:space="preserve">
+    <value>التبديل إلى الإنجليزية</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>الصفحة غير موجودة</value>
+  </data>
+  <data name="NotFound_Body" xml:space="preserve">
+    <value>تحقق من العنوان، أو عُد إلى لوحة المعلومات.</value>
+  </data>
+  <data name="Problem_general.unexpected" xml:space="preserve">
+    <value>حدث خطأ ما. حاول مرة أخرى.</value>
+  </data>
+  <data name="Problem_general.validation-failed" xml:space="preserve">
+    <value>بعض الحقول تحتاج إلى مراجعتك.</value>
+  </data>
+  <data name="Problem_rate-limit.exceeded" xml:space="preserve">
+    <value>محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="Problem_bot-check.failed" xml:space="preserve">
+    <value>تعذّر التأكد من أنك شخص حقيقي. حاول مرة أخرى.</value>
+  </data>
+  <data name="Problem_registration.company-code-taken" xml:space="preserve">
+    <value>رمز الشركة هذا مستخدم بالفعل. اختر رمزًا آخر.</value>
+  </data>
+  <data name="Problem_registration.email-taken" xml:space="preserve">
+    <value>هذا البريد الإلكتروني مسجّل بالفعل. سجّل الدخول بدلًا من ذلك، أو استخدم بريدًا آخر.</value>
+  </data>
+  <data name="Problem_registration.verification-invalid" xml:space="preserve">
+    <value>هذا الرابط أو الرمز غير صالح أو انتهت صلاحيته. اطلب رمزًا جديدًا.</value>
+  </data>
+  <data name="Problem_auth.invalid-credentials" xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Problem_auth.company-not-verified" xml:space="preserve">
+    <value>أكّد البريد الإلكتروني لشركتك قبل تسجيل الدخول.</value>
+  </data>
+  <data name="Problem_auth.company-not-found" xml:space="preserve">
+    <value>لم نعثر على رمز الشركة هذا.</value>
+  </data>
+  <data name="Auth_CompanyRegistration" xml:space="preserve">
+    <value>تسجيل الشركة</value>
+  </data>
+  <data name="Auth_AlreadyRegistered" xml:space="preserve">
+    <value>مسجّل بالفعل؟</value>
+  </data>
+  <data name="Auth_SignIn" xml:space="preserve">
+    <value>سجّل الدخول</value>
+  </data>
+  <data name="Language_Label" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Language_EnglishShort" xml:space="preserve">
+    <value>EN</value>
+  </data>
+  <data name="Language_ArabicShort" xml:space="preserve">
+    <value>عربي</value>
+  </data>
+  <data name="Password_Hint" xml:space="preserve">
+    <value>استخدم 8 أحرف أو أكثر مع حرف كبير ورقم ورمز.</value>
+  </data>
+</root>

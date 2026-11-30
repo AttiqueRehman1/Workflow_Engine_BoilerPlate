@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triggers · FlowEngine</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="triggers.html">
+<div data-shell>
+  <div class="page-head">
+    <div>
+      <div class="crumbs"><span class="ms">home</span><a href="dashboard.html">Dashboard</a><span class="ms">chevron_right</span><span>Design</span><span class="ms">chevron_right</span><span>Triggers</span></div>
+      <h1>Triggers</h1>
+      <p>A trigger is the event that starts a workflow, such as "Case filed" or "Endorsement submitted".</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary"><span class="ms">api</span>API docs</button>
+      <button class="btn btn-primary hide-sm" data-open="triggerDrawer"><span class="ms">add</span>New trigger</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar" style="border-bottom:0;padding-bottom:0">
+      <div class="chips">
+        <button class="chip active">All modules <span class="count">12</span></button>
+        <button class="chip"><span class="ms sm">gavel</span>Cases <span class="count">4</span></button>
+        <button class="chip"><span class="ms sm">shield</span>Policies <span class="count">3</span></button>
+        <button class="chip"><span class="ms sm">edit_document</span>Endorsements <span class="count">2</span></button>
+        <button class="chip"><span class="ms sm">payments</span>Claims <span class="count">2</span></button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="input-icon"><span class="ms">search</span><input type="search" placeholder="Search triggers"></div>
+      <select aria-label="Type"><option>All types</option><option>API call</option><option>Manual</option><option>Scheduled</option><option>Entity event</option></select>
+      <select aria-label="Status"><option>All statuses</option><option>Active</option><option>Inactive</option></select>
+      <div class="grow"></div>
+      <button class="icon-btn" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button>
+    </div>
+    <div class="table-wrap"><table class="dt stack">
+      <thead><tr><th>Trigger</th><th>Module</th><th>Type</th><th>Entity</th><th>Linked workflow</th><th>Fired (30d)</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td class="primary"><div class="cell-main"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">bolt</span></div><div><strong>Case filed</strong><small><code>case.filed</code></small></div></div></td>
+          <td data-label="Module">Cases</td><td data-label="Type"><span class="badge b-brand plain"><span class="ms sm">api</span>API call</span></td><td data-label="Entity">Case</td>
+          <td data-label="Linked workflow"><a href="#">Case intake v3</a></td><td data-label="Fired (30d)">214</td><td data-label="Status"><span class="badge b-success">Active</span></td>
+          <td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="triggerDrawer"><span class="ms">edit</span></button><button class="icon-btn" title="Test fire" aria-label="Test fire" data-toast="Test event sent"><span class="ms">play_arrow</span></button><button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button><button class="icon-btn delete" title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+        <tr><td class="primary"><div class="cell-main"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">bolt</span></div><div><strong>Case returned by court</strong><small><code>case.court_returned</code></small></div></div></td>
+          <td data-label="Module">Cases</td><td data-label="Type"><span class="badge b-info plain"><span class="ms sm">sync_alt</span>Entity event</span></td><td data-label="Entity">Case</td>
+          <td data-label="Linked workflow"><a href="#">Case appeal v1</a></td><td data-label="Fired (30d)">18</td><td data-label="Status"><span class="badge b-success">Active</span></td>
+          <td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="triggerDrawer"><span class="ms">edit</span></button><button class="icon-btn" title="Test fire" aria-label="Test fire" data-toast="Test event sent"><span class="ms">play_arrow</span></button><button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button><button class="icon-btn delete" title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+        <tr><td class="primary"><div class="cell-main"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">bolt</span></div><div><strong>Endorsement submitted</strong><small><code>endorsement.submitted</code></small></div></div></td>
+          <td data-label="Module">Endorsements</td><td data-label="Type"><span class="badge b-brand plain"><span class="ms sm">api</span>API call</span></td><td data-label="Entity">Endorsement</td>
+          <td data-label="Linked workflow"><a href="#">Motor endorsement v2</a></td><td data-label="Fired (30d)">96</td><td data-label="Status"><span class="badge b-success">Active</span></td>
+          <td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="triggerDrawer"><span class="ms">edit</span></button><button class="icon-btn" title="Test fire" aria-label="Test fire" data-toast="Test event sent"><span class="ms">play_arrow</span></button><button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button><button class="icon-btn delete" title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+        <tr><td class="primary"><div class="cell-main"><div class="ic" style="background:var(--brand-soft);color:var(--brand)"><span class="ms">bolt</span></div><div><strong>Policy renewal due</strong><small><code>policy.renewal_due</code></small></div></div></td>
+          <td data-label="Module">Policies</td><td data-label="Type"><span class="badge b-purple plain"><span class="ms sm">schedule</span>Scheduled</span></td><td data-label="Entity">Policy</td>
+          <td data-label="Linked workflow"><a href="#">Renewal reminder v1</a></td><td data-label="Fired (30d)">41</td><td data-label="Status"><span class="badge b-success">Active</span></td>
+          <td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="triggerDrawer"><span class="ms">edit</span></button><button class="icon-btn" title="Test fire" aria-label="Test fire" data-toast="Test event sent"><span class="ms">play_arrow</span></button><button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button><button class="icon-btn delete" title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+        <tr><td class="primary"><div class="cell-main"><div class="ic" style="background:#EEF1F6;color:var(--text-2)"><span class="ms">bolt</span></div><div><strong>Claim reopened</strong><small><code>claim.reopened</code></small></div></div></td>
+          <td data-label="Module">Claims</td><td data-label="Type"><span class="badge b-neutral plain"><span class="ms sm">touch_app</span>Manual</span></td><td data-label="Entity">Claim</td>
+          <td data-label="Linked workflow"><span class="muted">Not linked</span></td><td data-label="Fired (30d)">0</td><td data-label="Status"><span class="badge b-danger">Inactive</span></td>
+          <td class="actions-cell"><div class="actions"><button class="icon-btn edit" title="Edit" aria-label="Edit" data-open="triggerDrawer"><span class="ms">edit</span></button><button class="icon-btn" title="Test fire" aria-label="Test fire" data-toast="Test event sent"><span class="ms">play_arrow</span></button><button class="icon-btn copy" title="Duplicate" aria-label="Duplicate"><span class="ms">content_copy</span></button><button class="icon-btn delete" title="Delete" aria-label="Delete"><span class="ms">delete</span></button></div></td></tr>
+      </tbody>
+    </table></div>
+    <div class="card-foot"><span>Showing 1–5 of 12 triggers</span><div class="pager"><button aria-label="Previous"><span class="ms sm">chevron_left</span></button><button class="on">1</button><button>2</button><button>3</button><button aria-label="Next"><span class="ms sm">chevron_right</span></button></div></div>
+  </div>
+</div>
+
+<!-- Create / edit trigger (side drawer) -->
+<div class="overlay drawer" id="triggerDrawer" role="dialog" aria-modal="true" aria-labelledby="tdT">
+  <div class="modal">
+    <div class="modal-head"><div><h2 id="tdT">New trigger</h2><p>Define the event that starts a workflow.</p></div><button class="icon-btn" data-close aria-label="Close"><span class="ms">close</span></button></div>
+    <div class="modal-body">
+      <div class="section-title">Basics</div>
+      <div class="grid-2">
+        <div class="field span-2"><label>Trigger name<span class="req">*</span></label><input type="text" value="Case filed"></div>
+        <div class="field"><label>Module<span class="req">*</span></label><select><option>Cases</option><option>Policies</option><option>Endorsements</option></select></div>
+        <div class="field"><label>Entity<span class="req">*</span></label><select><option>Case</option><option>Case party</option></select><span class="hint">The data passed into the workflow.</span></div>
+        <div class="field span-2"><label>Event key<span class="req">*</span></label><input type="text" class="mono" value="case.filed"><span class="hint">Your app sends this key to fire the trigger.</span></div>
+      </div>
+      <div class="section-title">How is it fired?</div>
+      <div class="radio-cards">
+        <label class="radio-card"><input type="radio" name="tt" checked><span class="ms">api</span><span><strong>API call</strong><small>Your app calls the engine</small></span></label>
+        <label class="radio-card"><input type="radio" name="tt"><span class="ms">touch_app</span><span><strong>Manual</strong><small>A user starts it from the portal</small></span></label>
+        <label class="radio-card"><input type="radio" name="tt"><span class="ms">schedule</span><span><strong>Scheduled</strong><small>Runs on a timetable</small></span></label>
+        <label class="radio-card"><input type="radio" name="tt"><span class="ms">sync_alt</span><span><strong>Entity event</strong><small>When a field value changes</small></span></label>
+      </div>
+      <div class="section-title">Start conditions (optional)</div>
+      <div class="grid-3">
+        <div class="field"><label>Field</label><select><option>caseType</option><option>priority</option><option>claimAmount</option></select></div>
+        <div class="field"><label>Operator</label><select><option>equals</option><option>not equals</option><option>greater than</option></select></div>
+        <div class="field"><label>Value</label><input type="text" value="Civil"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="align-self:flex-start"><span class="ms">add</span>Add condition</button>
+      <div class="field"><label>Linked workflow</label><select><option>Case intake v3 (published)</option><option>Case intake v4 (draft)</option></select></div>
+      <div class="section-title">Integration preview</div>
+      <div class="code-block"><span class="m">POST</span> /api/v1/<span class="k">mofa</span>/triggers/<span class="k">case.filed</span>/fire
+{
+  <span class="k">"entityId"</span>: <span class="s">"CS-1042"</span>,
+  <span class="k">"data"</span>: { <span class="k">"caseType"</span>: <span class="s">"Civil"</span>, <span class="k">"priority"</span>: <span class="s">"High"</span> },
+  <span class="k">"initiatedBy"</span>: <span class="s">"user-1029"</span>
+}</div>
+      <label class="switch"><input type="checkbox" checked> Active</label>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-secondary" data-toast="Test event sent"><span class="ms">play_arrow</span>Test</button><button class="btn btn-primary" data-toast="Trigger saved"><span class="ms">save</span>Save trigger</button></div>
+  </div>
+</div>
+
+<button class="fab" aria-label="New trigger" data-open="triggerDrawer"><span class="ms">add</span></button>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
